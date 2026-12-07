@@ -1,0 +1,99 @@
+.cta {
+  /* change this value, or override it on a page, to set the card width */
+  --cta-max-width: 1040px;
+  padding-block: var(--space-7);
+}
+
+.cta__card {
+  width: 100%;
+  max-width: var(--cta-max-width);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-6);
+  flex-wrap: wrap;
+  padding: var(--space-6) var(--space-7);
+  background: var(--color-ink);
+  color: var(--color-white);
+  border-radius: var(--radius-xl);
+}
+
+.cta__title {
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  line-height: var(--lh-tight);
+  color: var(--color-white);
+}
+
+.cta__text {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--color-on-night-muted);
+}
+
+.cta__buttons {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-white);
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+.cta__btn:hover {
+  opacity: 0.9;
+}
+
+.cta__btn:active {
+  transform: translateY(1px);
+}
+
+.cta__btn:focus-visible {
+  outline: 2px solid var(--hw-cedar-300);
+  outline-offset: 2px;
+}
+
+.cta__btn-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.cta__btn-label small {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.cta__btn-label strong {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .cta__card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-5);
+  }
+
+  .cta__buttons {
+    flex-wrap: nowrap;
+  }
+
+  .cta__btn {
+    flex: 1;
+    justify-content: center;
+    padding-inline: var(--space-3);
+  }
+}

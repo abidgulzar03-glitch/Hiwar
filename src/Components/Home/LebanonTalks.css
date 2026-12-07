@@ -1,0 +1,193 @@
+.lebanon {
+  padding-block: var(--section-gap, 104px);
+  color: var(--color-ink, #10201b);
+  background: var(--color-white, #fff);
+  border-bottom: 1px solid var(--color-border, #dde4e2);
+  font-family: var(--font-latin, sans-serif);
+}
+
+.lebanon[lang="ar"],
+.lebanon [lang="ar"] {
+  font-family: var(--font-arabic, sans-serif);
+}
+
+.lebanon *,
+.lebanon *::before,
+.lebanon *::after {
+  box-sizing: border-box;
+}
+
+.lebanon__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-areas: "card content";
+  align-items: center;
+  gap: clamp(32px, 5vw, 62px);
+}
+
+.lebanon__content {
+  grid-area: content;
+  min-width: 0;
+}
+
+.lebanon__title {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 3.7vw, 2.875rem);
+  font-weight: 600;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.lebanon__title mark {
+  background: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.lebanon[lang="ar"] .lebanon__title {
+  line-height: 1.4;
+}
+
+.lebanon__text {
+  max-width: 44ch;
+  margin: 0 0 24px;
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--color-text-muted, #5c6b66);
+  text-wrap: pretty;
+}
+
+.lebanon[lang="ar"] .lebanon__text {
+  line-height: 1.8;
+}
+
+.lebanon__note {
+  margin: 0 0 20px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #5c6b66);
+}
+
+.lebanon__dialects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lebanon__dialects li {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-mist, #eef2f1);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.lebanon__dialects li.is-active {
+  color: var(--color-white, #fff);
+  background: var(--color-ink, #10201b);
+}
+
+.lebanon__dialects li.is-extra {
+  animation: lebanon-pop 0.25s ease both;
+}
+
+.lebanon__dialects li.is-more-item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.lebanon__more {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border, #dde4e2);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.lebanon__more:hover {
+  background: var(--color-mist, #eef2f1);
+}
+
+.lebanon__more:focus-visible {
+  outline: 2px solid var(--color-ink, #10201b);
+  outline-offset: 2px;
+}
+
+@keyframes lebanon-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lebanon__dialects li.is-extra {
+    animation: none;
+  }
+}
+
+.lebanon__card {
+  grid-area: card;
+  display: flex;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.lebanon__image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  object-fit: contain;
+  object-position: center top;
+}
+
+@media (max-width: 900px) {
+  .lebanon__layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "content"
+      "card";
+    gap: 40px;
+    max-width: 580px;
+    margin-inline: auto;
+  }
+
+  .lebanon__content {
+    text-align: center;
+  }
+
+  .lebanon__text {
+    margin-inline: auto;
+  }
+
+  .lebanon__dialects {
+    justify-content: center;
+  }
+
+  .lebanon__card {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .lebanon {
+    padding-block: 56px;
+  }
+}

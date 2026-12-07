@@ -1,0 +1,70 @@
+import { useTranslation } from "react-i18next";
+import { LanguageSwitch, Mark } from "../ui";
+import "./Footer.css";
+import "../ui/ui.css";
+
+const COLUMN_HREFS = [
+  ["/how-it-works", "/features", "/languages", "#pricing", "#download"],
+  ["#about", "#careers", "#press", "#contact"],
+  ["#support", "#setup", "#compatibility", "#status"],
+  ["#privacy", "#terms", "#cookies"],
+];
+
+const SOCIALS = [
+  { name: "Instagram", href: "#" },
+  { name: "LinkedIn", href: "#" },
+  { name: "YouTube", href: "#" },
+];
+
+export default function Footer({ lang = "en", onSwitchLanguage }) {
+  const { t } = useTranslation();
+
+  const raw = t("footer.columns", { returnObjects: true });
+  const columns = Array.isArray(raw) ? raw : [];
+
+  return (
+    <footer className="footer section--night">
+      <div className="container">
+        <div className="footer__top">
+          <div className="footer__brand">
+            <a href="#" className="footer__logo">
+              <Mark size={26} />
+              {t("footer.brand")}
+            </a>
+            <p>{t("footer.tagline")}</p>
+          </div>
+
+          {columns.map(({ title, links }, c) => (
+            <nav key={title} className="footer__column" aria-label={title}>
+              <h3>{title}</h3>
+              <ul>
+                {links.map((label, i) => (
+                  <li key={label}>
+                    <a href={COLUMN_HREFS[c]?.[i] || "#"}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <div className="footer__bottom">
+          <p className="footer__legal">
+            {t("footer.legal", { year: new Date().getFullYear() })}
+          </p>
+
+          <div className="footer__tools">
+            <ul className="footer__social">
+              {SOCIALS.map(({ name, href }) => (
+                <li key={name}>
+                  <a href={href}>{name}</a>
+                </li>
+              ))}
+            </ul>
+            <LanguageSwitch lang={lang} onSwitch={onSwitchLanguage} />
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

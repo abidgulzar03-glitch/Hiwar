@@ -1,0 +1,122 @@
+.footer {
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  padding-block-end: var(--space-8);
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footer__brand p {
+  margin-block-start: var(--space-4);
+  max-width: 28ch;
+  font-size: var(--fs-small);
+  line-height: 1.7;
+  color: var(--color-on-night-muted);
+}
+
+.footer__column h3 {
+  margin-block-end: var(--space-4);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.footer__column ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer__column a {
+  font-size: var(--fs-small);
+  text-decoration: none;
+  color: color-mix(in srgb, var(--color-white) 88%, transparent);
+}
+
+.footer__column a:hover,
+.footer__social a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--color-on-night-line);
+}
+
+.footer__legal {
+  max-width: none;
+  font-size: 0.75rem;
+  color: var(--color-on-night-muted);
+}
+
+.footer__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.footer__social a {
+  font-size: 0.75rem;
+  text-decoration: none;
+  color: var(--color-on-night-muted);
+}
+
+.footer .language-switch {
+  color: var(--color-white);
+  border-color: color-mix(in srgb, var(--color-white) 30%, transparent);
+}
+
+@media (max-width: 900px) {
+  .footer__top {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding-block: var(--space-7) var(--space-5);
+  }
+
+  .footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+    padding-block-end: var(--space-7);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .footer__tools {
+    gap: var(--space-3) var(--space-4);
+  }
+}

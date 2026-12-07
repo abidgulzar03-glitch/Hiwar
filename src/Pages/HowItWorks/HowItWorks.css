@@ -1,0 +1,121 @@
+.hiw__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.hiw__title {
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hiw__line {
+  display: block;
+}
+
+.hiw__hl {
+  background: none;
+  color: inherit;
+}
+
+.hiw__subtitle {
+  font-size: var(--fs-lead);
+  max-width: 34ch;
+  margin-block-start: var(--space-5);
+}
+
+.hiw__steps {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.hiw__step {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.hiw__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4) var(--space-1);
+  background: none;
+  border: 0;
+  text-align: start;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.hiw__row:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.hiw__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hiw__label {
+  flex: 1;
+}
+
+.hiw__chev {
+  flex: none;
+  color: var(--color-text-muted);
+  transition: transform 0.2s ease;
+}
+
+.hiw__row:hover .hiw__chev {
+  color: var(--color-green);
+}
+
+.hiw:dir(rtl) .hiw__chev {
+  transform: scaleX(-1);
+}
+
+.hiw__row[aria-expanded="true"] .hiw__chev {
+  transform: rotate(90deg);
+}
+
+.hiw:dir(rtl) .hiw__row[aria-expanded="true"] .hiw__chev {
+  transform: scaleX(-1) rotate(90deg);
+}
+
+.hiw__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.hiw__panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.hiw__panel p {
+  overflow: hidden;
+  padding-inline-start: calc(28px + var(--space-3) + var(--space-1));
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.hiw__panel[data-open="true"] p {
+  padding-block-end: var(--space-4);
+}
+
+@media (max-width: 760px) {
+  .hiw__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

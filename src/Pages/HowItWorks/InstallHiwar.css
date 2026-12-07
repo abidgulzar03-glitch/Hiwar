@@ -1,0 +1,98 @@
+/* Uses tokens from the Hiwar global stylesheet. */
+
+.install {
+  padding-block: var(--space-7);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.install__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.install__badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.install__title {
+  margin-block-start: var(--space-4);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+}
+
+.install__line {
+  display: block;
+}
+
+.install__hl {
+  background: none;
+  color: inherit;
+  padding-inline: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.install__text {
+  margin-block-start: var(--space-4);
+  max-width: 38ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.install__features {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-5);
+}
+
+.install__feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.install__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--hw-cedar-100);
+  color: var(--color-green);
+}
+
+.install__media {
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+}
+
+.install__media img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .install__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

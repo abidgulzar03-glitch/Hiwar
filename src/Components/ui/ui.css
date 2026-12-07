@@ -1,0 +1,77 @@
+.mark {
+  display: inline-block;
+  border-radius: 50%;
+  background: linear-gradient(
+    to right,
+    var(--color-green) 45%,
+    transparent 45% 55%,
+    var(--color-magenta) 55%
+  );
+  flex-shrink: 0;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+}
+
+.wave i {
+  display: block;
+  width: 2px;
+  min-height: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.wave--green {
+  color: var(--color-green);
+}
+
+.wave--magenta {
+  color: var(--color-magenta);
+}
+
+.channel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: var(--fs-small);
+}
+
+.channel-pill b {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.channel-pill--green {
+  background: var(--tint-green);
+  color: var(--color-ink);
+}
+
+.channel-pill--green b {
+  background: var(--color-green);
+}
+
+.channel-pill--magenta {
+  background: var(--tint-magenta);
+  color: var(--color-ink);
+}
+
+.channel-pill--magenta b {
+  background: var(--color-magenta);
+}
+
+.language-switch {
+  gap: 8px;
+}

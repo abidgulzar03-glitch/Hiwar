@@ -1,0 +1,808 @@
+{
+  "homeHero": {
+    "title": [
+      "Two ears. Two languages.",
+      "One conversation."
+    ],
+    "lead": "Hiwar turns a pair of AirPods into a live interpreter. Keep one earbud, hand the other to the person you’re talking to, and you each hear the other in your own language.",
+    "get": "Get Hiwar free",
+    "demo": "Watch the 40-second demo",
+    "note": "Free to start. Works on iPhone and Android.",
+    "says": "Says",
+    "hears": "Hears",
+    "leftEar": "Left ear",
+    "rightEar": "Right ear",
+    "english": "English",
+    "arabic": "Arabic (Lebanon)",
+    "features": [
+      "45 languages and 12 Arabic dialects",
+      "Works offline with downloadable language packs",
+      "Translation starts while the speaker is still talking",
+      "Encrypted, and never used to train AI without your consent"
+    ],
+    "conversation": {
+      "left": {
+        "says": "Is there a pharmacy\nnear here?",
+        "hears": "Yes, there’s one at the end of the street, on the right."
+      }
+    },
+    "imageAlt": "Hiwar app preview"
+  },
+  "threeSteps": {
+    "title": "Ready to talk in three steps.",
+    "subtitle": "Setup takes less than a minute, and you only do it once.",
+    "guide": "Read the setup guide",
+    "steps": [
+      {
+        "title": "Connect your AirPods",
+        "description": "Open Hiwar and pair your AirPods over Bluetooth. Each earbud is detected separately."
+      },
+      {
+        "title": "Give each ear a language",
+        "description": "Set the left earbud to one language and the right earbud to the other. Swap them with one tap."
+      },
+      {
+        "title": "Share an earbud and talk",
+        "description": "Hand one earbud to the other person and speak naturally. Each of you hears the other in your own language."
+      }
+    ],
+    "connected": "Connected over Bluetooth",
+    "leftEar": "Left ear",
+    "rightEar": "Right ear",
+    "english": "English",
+    "arabic": "Arabic"
+  },
+  "threeWay": {
+    "title": "Three ways to talk.",
+    "subtitle": "Switch modes at any time from the bottom of the screen.",
+    "modes": {
+      "conversation": {
+        "title": "Conversation",
+        "description": "One earbud each. Two-way translation for face-to-face talks.",
+        "tags": []
+      },
+      "listen": {
+        "title": "Listen",
+        "description": "Both earbuds in. Follow a tour, a lecture or a meeting in your own language.",
+        "tags": [
+          "Guided tours",
+          "Lectures",
+          "Meetings"
+        ]
+      },
+      "speaker": {
+        "title": "Speaker",
+        "description": "No earbud to share? Hiwar speaks the translation out loud and shows it in large text.",
+        "tags": []
+      }
+    },
+    "chips": {
+      "conversation": [
+        "One earbud each",
+        "English ⇄ Arabic"
+      ],
+      "listen": [
+        "Both earbuds",
+        "Arabic → English"
+      ],
+      "speaker": [
+        "Phone speaker",
+        "English → Arabic"
+      ]
+    },
+    "status": {
+      "conversation": "Listening to: Both of you",
+      "listen": "Listening to: Tour guide",
+      "speaker": "Listening to: You"
+    }
+  },
+  "lebanonTalks": {
+    "title": "Fluent in the way",
+    "highlight": "Lebanon talks.",
+    "text": "Lebanese conversations jump between Arabic, English and French in a single sentence. Hiwar follows every switch and translates the whole thought, not word by word.",
+    "note": "Also tuned for other Arabic dialects:",
+    "sources": [
+      "English",
+      "Lebanese Arabic",
+      "French"
+    ],
+    "targets": [
+      "In English",
+      "In Spanish",
+      "In Turkish"
+    ],
+    "dialects": [
+      "Lebanese",
+      "Syrian",
+      "Palestinian",
+      "Jordanian",
+      "Egyptian",
+      "Iraqi",
+      "Gulf",
+      "Moroccan"
+    ],
+    "moreDialects": [
+      "Algerian",
+      "Tunisian",
+      "Sudanese",
+      "Yemeni"
+    ],
+    "more": "4 more",
+    "less": "Show less"
+  },
+  "conversationFlowing": {
+    "title": "Small details that keep a conversation flowing.",
+    "items": [
+      {
+        "title": "Near-instant",
+        "description": "Translation starts while the speaker is still talking, so pauses stay short."
+      },
+      {
+        "title": "Works offline",
+        "description": "Download languages before you travel and keep talking with no signal."
+      },
+      {
+        "title": "Clear in noisy places",
+        "description": "Each earbud microphone focuses on the voice closest to it and filters out the room."
+      },
+      {
+        "title": "Knows who is talking",
+        "description": "Automatic speaker detection keeps turns natural. No buttons to press mid-sentence."
+      },
+      {
+        "title": "Transcripts in both languages",
+        "description": "Save a conversation, search it later or share it as a PDF."
+      },
+      {
+        "title": "Large live captions",
+        "description": "Prefer reading? Follow along in captions with adjustable text size."
+      }
+    ]
+  },
+  "startingNextDoor": {
+    "title": [
+      "Talk to the world,",
+      "starting next door."
+    ],
+    "text": "45 languages and 12 Arabic dialects, with new voices added every month.",
+    "cta": "See all languages",
+    "more": "+{{count}} more",
+    "less": "Show less"
+  },
+  "momentsThatMatter": {
+    "title": [
+      "Made for the",
+      "moments that matter."
+    ],
+    "text": "From the souk to the clinic, Hiwar works wherever two people need to understand each other.",
+    "items": {
+      "travel": {
+        "title": "Travel",
+        "description": "Order food, ask for directions and bargain at the souk like a local."
+      },
+      "hospitality": {
+        "title": "Hotels and restaurants",
+        "description": "Welcome every guest at the front desk, whatever language they speak."
+      },
+      "health": {
+        "title": "Clinics and pharmacies",
+        "description": "Help patients describe how they feel. Hiwar supports medical interpreters and does not replace them."
+      },
+      "work": {
+        "title": "Work and NGOs",
+        "description": "Run meetings and field visits with partners who speak another language."
+      }
+    }
+  },
+  "stayYours": {
+    "title": [
+      "Your conversations",
+      "stay yours."
+    ],
+    "text": "Hiwar hears some of the most personal moments in your day. We built it so they stay private.",
+    "cta": "Read how we protect your data",
+    "items": {
+      "encrypted": {
+        "title": "Encrypted in transit",
+        "description": "Audio and text are encrypted between your phone and our servers."
+      },
+      "saved": {
+        "title": "Nothing saved unless you save it",
+        "description": "Transcripts are deleted when a conversation ends, unless you choose to keep them."
+      },
+      "offline": {
+        "title": "On-device offline mode",
+        "description": "With offline packs, translation runs entirely on your phone."
+      },
+      "ai": {
+        "title": "You decide about AI training",
+        "description": "We never use your conversations to improve our models without asking first."
+      }
+    }
+  },
+  "youTalkMore": {
+    "title": [
+      "Start free.",
+      "Upgrade when you talk more."
+    ],
+    "text": "Prices in US dollars. Cancel anytime.",
+    "compare": "Compare all plans",
+    "popular": "Most popular",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "price": "$0",
+        "period": "",
+        "features": [
+          "30 minutes of conversation a month",
+          "10 languages",
+          "Conversation mode"
+        ],
+        "cta": "Get started"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "$7.99",
+        "period": "/ month",
+        "features": [
+          "Unlimited conversation time",
+          "All 45 languages and dialects",
+          "Offline packs and Listen mode",
+          "Saved transcripts"
+        ],
+        "cta": "Try Pro free for 7 days"
+      }
+    }
+  },
+  "faqs": {
+    "title": [
+      "Questions,",
+      "answered."
+    ],
+    "text": "Can’t find what you need? Our support team replies in Arabic and English.",
+    "cta": "Visit the help center",
+    "items": [
+      {
+        "q": "Does the other person need the app?",
+        "a": "No. Only you need Hiwar on your phone. The other person just wears one of your earbuds."
+      },
+      {
+        "q": "Which earbuds work with Hiwar?",
+        "a": "Hiwar is designed for AirPods. Many other Bluetooth earbuds that connect as separate left and right earbuds also work."
+      },
+      {
+        "q": "Does it work without internet?",
+        "a": "Yes. Download language packs before you go and translation runs entirely on your phone."
+      },
+      {
+        "q": "How well does it understand Lebanese Arabic?",
+        "a": "Hiwar is tuned for Lebanese Arabic and follows switches between Arabic, English and French within a single sentence."
+      },
+      {
+        "q": "Is it hygienic to share an earbud?",
+        "a": "Wipe the earbud with a soft cloth or an alcohol wipe before handing it over. Many people also keep a spare pair just for sharing."
+      }
+    ]
+  },
+  "startsHere": {
+    "title": [
+      "Your next conversation",
+      "starts here."
+    ],
+    "text": "Download Hiwar free and have your first translated conversation in under a minute.",
+    "downloadFor": "Download for",
+    "scan": "Scan with your phone camera to download",
+    "qrAlt": "QR code to download Hiwar"
+  },
+  "footer": {
+    "brand": "Hiwar",
+    "tagline": "Live translation through your earbuds. Made for conversations that cross languages.",
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          "How it works",
+          "Features",
+          "Languages",
+          "Pricing",
+          "Download"
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          "About us",
+          "Careers",
+          "Press kit",
+          "Contact us"
+        ]
+      },
+      {
+        "title": "Support",
+        "links": [
+          "Help center",
+          "Setup guide",
+          "Compatibility",
+          "System status"
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          "Privacy",
+          "Terms",
+          "Cookies"
+        ]
+      }
+    ],
+    "legal": "© {{year}} Hiwar. AirPods is a registered trademark of Apple Inc. Hiwar is not affiliated with Apple."
+  },
+  "howItWorks": {
+    "title": [
+      "From pairin<hl>g</hl>",
+      "to talking in",
+      "under a minute."
+    ],
+    "subtitle": "No phone passing and no awkward pauses. Here is everything that happens between “hello” and “<speech>مرحبا</speech>”.",
+    "steps": [
+      {
+        "title": "Install Hiwar and choose your language",
+        "description": "Download Hiwar free and pick the language you speak."
+      },
+      {
+        "title": "Pair your AirPods",
+        "description": "Open Hiwar and pair your AirPods over Bluetooth. Each earbud is detected separately."
+      },
+      {
+        "title": "Choose who hears what",
+        "description": "Set the left earbud to one language and the right earbud to the other. Swap them with one tap."
+      },
+      {
+        "title": "Hand over an earbud and talk",
+        "description": "Hand one earbud to the other person and speak naturally. Each of you hears the other in your own language."
+      }
+    ]
+  },
+  "installHiwar": {
+    "step": "1",
+    "title": [
+      "<hl>Install Hiwar</hl> and",
+      "choose your language"
+    ],
+    "text": "Download the free app for iPhone or Android and pick the language you speak. That is the language you will hear.",
+    "features": [
+      "Try it without creating an account",
+      "45 languages and 12 Arabic dialects",
+      "Change it any time in Settings"
+    ],
+    "imageAlt": "Hiwar language selection screen"
+  },
+  "pairAirpods": {
+    "step": "2",
+    "title": "<hl>Pair</hl> your AirPods",
+    "text": "Put your AirPods in and tap Connect. Hiwar finds each earbud and its microphone separately, so it always knows which ear is which.",
+    "features": [
+      "Works with AirPods and most Bluetooth earbuds",
+      "Pair once, then it connects automatically",
+      "Battery level for each earbud"
+    ],
+    "imageAlt": "Hiwar earbuds connection screen"
+  },
+  "chooseWho": {
+    "step": "3",
+    "title": "<hl>Choose</hl> who hears what",
+    "text": "Give each ear a language. Your earbud plays your language and your guest’s earbud plays theirs. Handed over the wrong one? Tap swap.",
+    "features": [
+      "Automatic speaker detection",
+      "Natural voices at adjustable speed",
+      "Live transcript on screen"
+    ],
+    "imageAlt": "Hiwar who-hears-what screen"
+  },
+  "handOver": {
+    "step": "4",
+    "title": "<hl>Hand over</hl> an<br/>earbud and talk",
+    "text": "Face each other and speak naturally. Hiwar translates each sentence into the other ear while it is being said, and shows both sides on screen.",
+    "features": [
+      "No buttons to press between turns",
+      "Pause from the earbud or the app",
+      "Save the transcript when you are done"
+    ],
+    "imageAlt": "Hiwar conversation screen"
+  },
+  "whatHappens": {
+    "title": "What happens in that second.",
+    "subtitle": "Four stages run in parallel while someone is still speaking.",
+    "stages": [
+      {
+        "title": "Listen",
+        "description": "The earbud microphone picks up the voice closest to it."
+      },
+      {
+        "title": "Understand",
+        "description": "Speech recognition tuned for accents and dialects turns the voice into text."
+      },
+      {
+        "title": "Translate",
+        "description": "The meaning is translated in context, not word by word."
+      },
+      {
+        "title": "Speak",
+        "description": "A natural voice plays the translation in the other person’s ear."
+      }
+    ],
+    "delay": "Typical delay from the first word to the translated voice",
+    "target": "Target for version 1",
+    "ticks": [
+      "0 s",
+      "0.25 s",
+      "0.5 s",
+      "0.75 s",
+      "1 s"
+    ]
+  },
+  "pickMode": {
+    "title": "Pick the mode that<br/>fits the moment.",
+    "subtitle": "You can switch modes in the middle of a conversation.",
+    "labels": {
+      "earbuds": "Earbuds",
+      "translation": "Translation",
+      "bestFor": "Best for"
+    },
+    "modes": {
+      "conversation": {
+        "title": "Conversation",
+        "earbuds": "One each",
+        "translation": "Two-way",
+        "bestFor": "Face-to-face talks"
+      },
+      "listen": {
+        "title": "Listen",
+        "earbuds": "Both in your ears",
+        "translation": "One-way",
+        "bestFor": "Tours, lectures, meetings"
+      },
+      "speaker": {
+        "title": "Speaker",
+        "earbuds": "None needed",
+        "translation": "Two-way",
+        "bestFor": "Quick questions, groups"
+      }
+    }
+  },
+  "whatYouNeed": {
+    "title": "What you need.",
+    "cards": {
+      "earbuds": {
+        "title": "Earbuds",
+        "items": [
+          "AirPods (2nd generation and later)",
+          "AirPods Pro (all generations)",
+          "Most Bluetooth earbuds with a microphone in each earbud"
+        ],
+        "note": "Over-ear headphones work in Listen mode only, because they can’t be shared."
+      },
+      "phone": {
+        "title": "Phone",
+        "items": [
+          "iPhone with iOS 16 or later",
+          "Android 10 or later",
+          "An internet connection, or offline packs for the languages you need"
+        ],
+        "note": "Bluetooth 5.0 or later gives the shortest delay."
+      }
+    }
+  },
+  "tips": {
+    "title": "Tips for the best results.",
+    "items": [
+      {
+        "title": "Face each other",
+        "description": "Eye contact helps with turn-taking and keeps the conversation human."
+      },
+      {
+        "title": "Speak in full sentences",
+        "description": "Short, complete sentences translate faster and more accurately."
+      },
+      {
+        "title": "Download before you fly",
+        "description": "Get offline packs on Wi-Fi so you are ready when the signal drops."
+      },
+      {
+        "title": "Wipe before sharing",
+        "description": "Clean the earbud before handing it over, or keep spare ear tips for guests."
+      }
+    ]
+  },
+  "downloadCta": {
+    "title": "Try it on your next conversation.",
+    "text": "Free to start on iPhone and Android.",
+    "downloadFor": "Download for",
+    "iphone": "iPhone",
+    "android": "Android"
+  },
+  "features": {
+    "title": [
+      "Built for real conversations,",
+      "not phrasebooks."
+    ],
+    "lead": "Every feature in Hiwar exists to keep two people talking naturally, across languages, accents and noisy rooms.",
+    "filters": {
+      "dialects": "Dialects",
+      "realtime": "Real time",
+      "offline": "Offline",
+      "transcripts": "Transcripts",
+      "noise": "Noise",
+      "privacy": "Privacy"
+    }
+  },
+  "understands": {
+    "title": [
+      "Understands Arabic the",
+      "way people speak it."
+    ],
+    "lead": "Textbook Arabic is rarely what you hear on the street. Hiwar is trained on everyday speech in 12 Arabic dialects, and handles Arabic mixed with English and French.",
+    "items": [
+      "Detects the dialect after a few words",
+      "Understands Arabizi: type kifak, get كيفك",
+      "Replies in the dialect you choose"
+    ],
+    "imageAlt": "Hiwar dialect preview"
+  },
+  "translation": {
+    "title": [
+      "Translation that starts",
+      "before you finish."
+    ],
+    "lead": "Most translator apps wait for the end of a sentence, then read it out. Hiwar streams: it translates the first words while the rest are still being said.",
+    "items": [
+      "Natural voices in 45 languages",
+      "Adjustable voice speed"
+    ],
+    "imageAlt": "Typical translator app compared with Hiwar"
+  },
+  "keepTalking": {
+    "title": [
+      "Keep talking",
+      "without a signal."
+    ],
+    "lead": "Download the languages you need before you travel. Offline packs run entirely on your phone, in the mountains, on a plane or in a basement clinic.",
+    "items": [
+      "Packs from 200 to 450 MB",
+      "Updates download on Wi-Fi only",
+      "Nothing leaves your phone in offline mode"
+    ],
+    "imageAlt": "Hiwar offline languages screen"
+  },
+  "everyWord": {
+    "title": [
+      "Every word, in",
+      "both languages."
+    ],
+    "lead": "Save a conversation to read again later, search it, or share it as a PDF with both languages side by side.",
+    "items": [
+      "Off by default, on when you choose",
+      "Search across saved conversations",
+      "Delete any conversation in one tap"
+    ],
+    "imageAlt": "Hiwar saved conversation transcript"
+  },
+  "clearInCafes": {
+    "title": [
+      "Clear in cafés,",
+      "airports and markets."
+    ],
+    "lead": "Each earbud listens to the person wearing it. Hiwar separates that voice from the room, so music and clatter stay out of the translation.",
+    "imageAlt": "What the microphone hears compared with what Hiwar translates"
+  },
+  "privateByDefault": {
+    "title": "Private by default.",
+    "lead": "You control what is saved and what is shared. Every setting is in one place, in plain language.",
+    "items": [
+      "Encrypted in transit",
+      "No AI training without your permission"
+    ],
+    "imageAlt": "Hiwar privacy settings screen"
+  },
+  "smallThings": {
+    "title": "And the small things.",
+    "items": [
+      {
+        "title": "Phrasebook",
+        "description": "Save phrases you use often and play them with one tap."
+      },
+      {
+        "title": "Custom words",
+        "description": "Teach Hiwar names, places and terms it should never translate."
+      },
+      {
+        "title": "Large text",
+        "description": "Show captions in large type for people who prefer to read."
+      },
+      {
+        "title": "Dark mode",
+        "description": "Easy on the eyes at night and in dim rooms."
+      },
+      {
+        "title": "Voice controls",
+        "description": "Set speed and volume for each ear separately."
+      },
+      {
+        "title": "Tap to pause",
+        "description": "Pause from the earbud without touching your phone."
+      },
+      {
+        "title": "Send the transcript",
+        "description": "Share the conversation with the other person afterwards."
+      },
+      {
+        "title": "Speaker detection",
+        "description": "Knows who is talking, so nobody has to press a button."
+      }
+    ]
+  },
+  "whyEarbuds": {
+    "title": [
+      "Why earbuds beat",
+      "passing a phone."
+    ],
+    "columns": {
+      "phone": "Passing a phone back and forth",
+      "hiwar": "Sharing earbuds with Hiwar"
+    },
+    "rows": [
+      {
+        "label": "Eye contact while talking",
+        "phone": null
+      },
+      {
+        "label": "Hands free",
+        "phone": null
+      },
+      {
+        "label": "Translation starts while the other person speaks",
+        "phone": null
+      },
+      {
+        "label": "Translation heard privately, in your ear",
+        "phone": null
+      },
+      {
+        "label": "Works in noisy places",
+        "phone": "Sometimes"
+      },
+      {
+        "label": "Transcript saved in both languages",
+        "phone": "Sometimes"
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Simple plans. Start free.",
+    "lead": "Try Hiwar free, then choose a plan when you need more time, more languages or offline use.",
+    "billingLabel": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "Save 25%",
+    "popular": "Most popular",
+    "perMonth": "/ month",
+    "perUserMonth": "/ user / month",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "description": "For trying Hiwar and occasional use.",
+        "noteYearly": "Free forever",
+        "noteMonthly": "Free forever",
+        "cta": "Get started",
+        "includes": "Includes:",
+        "features": [
+          "30 minutes of conversation a month",
+          "10 languages, including Lebanese Arabic",
+          "Conversation mode",
+          "Transcripts kept for 24 hours"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "For travel and everyday conversations.",
+        "noteYearly": "Billed {{total}} a year, or {{monthly}} monthly",
+        "noteMonthly": "Billed monthly. Save 25% with yearly billing.",
+        "cta": "Try Pro free for 7 days",
+        "includes": "Everything in Free, plus:",
+        "features": [
+          "Unlimited conversation time",
+          "All 45 languages and 12 Arabic dialects",
+          "Listen and Speaker modes",
+          "Offline language packs",
+          "Saved transcripts and PDF export"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "description": "For hotels, clinics, NGOs and teams.",
+        "noteYearly": "Billed yearly. Minimum 3 users.",
+        "noteMonthly": "Billed monthly. Minimum 3 users.",
+        "cta": "Talk to sales",
+        "includes": "Everything in Pro, plus:",
+        "features": [
+          "Shared devices for front desks",
+          "Team admin and usage reports",
+          "Shared custom words and glossary",
+          "Priority support in Arabic and English",
+          "Pay by invoice"
+        ]
+      }
+    },
+    "discount": {
+      "title": "Working for an NGO, a school or a public hospital?",
+      "text": "Non-profits and education get 50% off Business plans.",
+      "cta": "Apply for the discount"
+    }
+  },
+  "comparePlans": {
+    "title": "Compare plans.",
+    "feature": "Feature",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "columns": {
+      "free": "Free",
+      "pro": "Pro",
+      "business": "Business"
+    },
+    "groups": {
+      "conversation": "Conversation",
+      "offline": "Offline and transcripts",
+      "teams": "Teams"
+    },
+    "rows": {
+      "time": "Conversation time",
+      "languages": "Languages",
+      "dialects": "Arabic dialects",
+      "modes": "Listen and Speaker modes",
+      "offlinePacks": "Offline language packs",
+      "transcripts": "Saved transcripts",
+      "pdf": "PDF export",
+      "frontDesk": "Shared front-desk devices",
+      "glossary": "Custom words and glossary",
+      "admin": "Admin and usage reports",
+      "support": "Support"
+    },
+    "values": {
+      "min30": "30 min a month",
+      "unlimited": "Unlimited",
+      "lebaneseStandard": "Lebanese and Standard",
+      "hours24": "24 hours",
+      "personal": "Personal",
+      "sharedByTeam": "Shared by team",
+      "helpCenter": "Help center",
+      "email": "Email",
+      "priority": "Priority, Arabic and English"
+    }
+  },
+  "billingFaq": {
+    "title": "Billing questions.",
+    "subtitle": "Prices are in US dollars and include all features listed. Taxes may apply.",
+    "items": [
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes. Cancel from the App Store or Google Play and you keep Pro until the end of the billing period."
+      },
+      {
+        "q": "Which payment methods do you accept?",
+        "a": "Payments are handled by the App Store or Google Play, so you can use any payment method your store account supports."
+      },
+      {
+        "q": "Can I pay in Lebanese pounds?",
+        "a": "Prices are set in US dollars. Your store may show or charge a local-currency equivalent depending on your account and region."
+      },
+      {
+        "q": "What happens when my free minutes run out?",
+        "a": "Your 30 free minutes renew each month. When they run out, you can wait for the next month or upgrade to Pro for unlimited conversation time."
+      },
+      {
+        "q": "Do you offer refunds?",
+        "a": "Refunds are handled by the App Store or Google Play under their policies. You can also try Pro free for 7 days before you pay. If you need help, contact us."
+      }
+    ]
+  }
+}

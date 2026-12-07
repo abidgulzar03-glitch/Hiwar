@@ -1,0 +1,113 @@
+.every-word {
+  padding-block: var(--section-gap);
+  color: var(--color-ink);
+}
+
+.every-word__inner {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-8);
+  padding-block-end: var(--section-gap);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.every-word__panel {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 450px;
+  justify-self: start;
+  padding: var(--space-1);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    90deg,
+    var(--tint-green) 0 50%,
+    var(--tint-magenta) 50% 100%
+  );
+}
+
+.every-word__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.every-word__text {
+  text-align: start;
+}
+
+.every-word__text[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+.every-word__title {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-block-end: var(--space-4);
+}
+
+.every-word__lead {
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin-block-end: var(--space-5);
+}
+
+.every-word__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.every-word__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.every-word__check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-green);
+  color: var(--color-green);
+}
+
+@media (max-width: 900px) {
+  .every-word__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .every-word__text {
+    order: 1;
+  }
+
+  .every-word__panel {
+    order: 2;
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 520px) {
+  .every-word__lead {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .every-word__panel {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+}

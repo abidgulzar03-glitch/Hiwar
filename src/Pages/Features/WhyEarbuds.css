@@ -1,0 +1,170 @@
+.why-earbuds {
+  padding-block: var(--section-gap);
+  color: var(--color-ink);
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.why-earbuds[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+.why-earbuds__title {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-block-end: var(--space-7);
+}
+
+.why-earbuds__scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.why-earbuds__table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.why-earbuds__table thead th,
+.why-earbuds__table thead td {
+  padding: var(--space-4);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-align: center;
+  border-bottom: 1px solid var(--hw-line-2);
+  overflow-wrap: anywhere;
+}
+
+.why-earbuds__table tbody th,
+.why-earbuds__table tbody td {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.why-earbuds__table tbody th {
+  padding-inline-start: var(--space-5);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-align: start;
+}
+
+.why-earbuds__table tbody td {
+  text-align: center;
+}
+
+.why-earbuds__table th:first-child,
+.why-earbuds__table td:first-child {
+  width: 52%;
+}
+
+.why-earbuds__table th:nth-child(2),
+.why-earbuds__table td:nth-child(2),
+.why-earbuds__table th:nth-child(3),
+.why-earbuds__table td:nth-child(3) {
+  width: 24%;
+}
+
+.why-earbuds__table .why-earbuds__hiwar {
+  background: var(--tint-green);
+}
+
+.why-earbuds__table thead .why-earbuds__hiwar {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  color: var(--hw-cedar-600);
+}
+
+.why-earbuds__text {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.why-earbuds__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+}
+
+.why-earbuds__mark--no {
+  background: var(--hw-mist-2);
+  color: var(--hw-slate);
+}
+
+.why-earbuds__mark--yes {
+  background: var(--hw-cedar-100);
+  color: var(--color-green);
+}
+
+@media (max-width: 768px) {
+  .why-earbuds__table thead th,
+  .why-earbuds__table thead td,
+  .why-earbuds__table tbody th,
+  .why-earbuds__table tbody td {
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .why-earbuds__title {
+    font-size: clamp(26px, 7vw, 34px);
+    margin-block-end: var(--space-6);
+  }
+
+  .why-earbuds__table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .why-earbuds__table thead th,
+  .why-earbuds__table thead td {
+    padding: 12px 4px;
+    font-size: 11px;
+  }
+
+  .why-earbuds__table tbody th,
+  .why-earbuds__table tbody td {
+    padding: 12px 4px;
+  }
+
+  .why-earbuds__table tbody th {
+    font-size: 11px;
+    padding-inline-start: 4px;
+  }
+
+  .why-earbuds__text {
+    font-size: 10px;
+  }
+
+  .why-earbuds__mark {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .why-earbuds__table thead th,
+  .why-earbuds__table thead td {
+    font-size: 10px;
+    padding-inline: 2px;
+  }
+
+  .why-earbuds__table tbody th,
+  .why-earbuds__table tbody td {
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+
+  .why-earbuds__mark {
+    width: 18px;
+    height: 18px;
+  }
+}
