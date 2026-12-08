@@ -1,4 +1,5 @@
 .lebanon {
+  width: 100%;
   padding-block: var(--section-gap, 104px);
   color: var(--color-ink, #10201b);
   background: var(--color-white, #fff);
@@ -6,8 +7,7 @@
   font-family: var(--font-latin, sans-serif);
 }
 
-.lebanon[lang="ar"],
-.lebanon [lang="ar"] {
+.lebanon[lang="ar"] {
   font-family: var(--font-arabic, sans-serif);
 }
 
@@ -125,27 +125,11 @@
   outline-offset: 2px;
 }
 
-@keyframes lebanon-pop {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lebanon__dialects li.is-extra {
-    animation: none;
-  }
-}
-
 .lebanon__card {
   grid-area: card;
   display: flex;
   justify-content: flex-start;
+  align-items: center;
   min-width: 0;
 }
 
@@ -156,6 +140,22 @@
   height: auto;
   object-fit: contain;
   object-position: center top;
+}
+
+.lebanon [data-aos] {
+  will-change: transform, opacity;
+}
+
+@keyframes lebanon-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 900px) {
@@ -170,15 +170,11 @@
   }
 
   .lebanon__content {
-    text-align: center;
+    text-align: start;
   }
 
   .lebanon__text {
-    margin-inline: auto;
-  }
-
-  .lebanon__dialects {
-    justify-content: center;
+    margin-inline: 0;
   }
 
   .lebanon__card {
@@ -189,5 +185,16 @@
 @media (max-width: 520px) {
   .lebanon {
     padding-block: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lebanon [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .lebanon__dialects li.is-extra {
+    animation: none;
   }
 }

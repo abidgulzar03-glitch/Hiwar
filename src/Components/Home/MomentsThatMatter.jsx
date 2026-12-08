@@ -38,7 +38,12 @@ export default function MomentsThatMatter() {
   return (
     <section className="section moments">
       <div className="container">
-        <div className="section__head section__head--stacked moments__head">
+        <div
+          className="section__head section__head--stacked moments__head"
+          data-aos="fade-up"
+          data-aos-duration="900"
+          data-aos-once="false"
+        >
           <h2 className="section__title">
             {title.map((line, i) => (
               <span key={i} className="moments__line">
@@ -50,8 +55,14 @@ export default function MomentsThatMatter() {
         </div>
 
         <ul className="moments__grid">
-          {MOMENTS.map(({ key, icon, en, ar }) => (
-            <li key={key}>
+          {MOMENTS.map(({ key, icon, en, ar }, index) => (
+            <li
+              key={key}
+              data-aos="fade-up"
+              data-aos-duration="800"
+              data-aos-delay={index * 120}
+              data-aos-once="false"
+            >
               <Card className="moments__card">
                 <Icon name={icon} size={22} className="moments__icon" />
                 <h3>{t(`momentsThatMatter.items.${key}.title`)}</h3>

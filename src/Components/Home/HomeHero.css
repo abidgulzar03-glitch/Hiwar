@@ -4,6 +4,8 @@
   padding-block: var(--section-gap);
   color: var(--color-ink);
   font-family: var(--font-latin);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .hero[dir="rtl"] {
@@ -29,9 +31,11 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  min-width: 0;
 }
 
 .hero__title {
+  max-width: 100%;
   font-size: var(--fs-display);
   font-weight: 600;
   line-height: 1.08;
@@ -48,23 +52,28 @@
 }
 
 .hero__cta {
+  display: flex;
   justify-content: center;
   margin-block-end: var(--space-3);
+  max-width: 100%;
 }
 
 .hero__note {
   display: block;
+  max-width: 100%;
 }
 
 .hero__stage {
   position: relative;
   direction: ltr;
+  box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-block-start: calc(var(--space-8) + 40px);
   border-radius: var(--stage-radius);
-  /* two solid halves, hard split at the centre */
   background: linear-gradient(
     90deg,
     var(--tint-green) 0 50%,
@@ -80,7 +89,6 @@
   justify-content: space-between;
   gap: var(--space-5);
   min-width: 0;
-  /* design: stage is ~560px tall so the phone fits inside it */
   min-height: 560px;
   padding-block: var(--space-6);
   padding-inline-start: var(--space-6);
@@ -103,11 +111,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-width: 0;
 }
 
 .hero__side-who {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.2;
 }
 
@@ -164,7 +174,7 @@
 .hero__block-text {
   margin: 0;
   line-height: 1.5;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .hero .hero__block-text {
@@ -199,31 +209,40 @@
 }
 
 .hero__phone {
-  /* one place to tune the phone: height (width follows the image) */
   --phone-h: 500px;
 
   position: absolute;
-  z-index: 2;
-  /* exactly on the centre split, same in English and Arabic */
-  left: 50%;
-  transform: translateX(-50%);
-  /* pops out above the stage like the design */
+  z-index: 5;
   top: -60px;
+  left: 50%;
+  width: max-content;
+  max-width: 100%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
   pointer-events: none;
   user-select: none;
 }
 
 .hero__phone-frame {
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .hero__phone-img {
   display: block;
-  height: var(--phone-h);
   width: auto;
+  max-width: 100%;
+  height: var(--phone-h);
+  object-fit: contain;
 }
 
-/* two floating pills on the phone: same size, same look */
 .hero__badge {
   position: absolute;
   z-index: 1;
@@ -246,23 +265,23 @@
   white-space: nowrap;
 }
 
-/* left pill sticks out on the left edge, upper part of the phone */
 .hero__badge--left {
   top: 36%;
   right: calc(100% - 20px);
 }
 
-/* right pill sticks out on the right edge, near the bottom */
 .hero__badge--right {
   top: 89%;
   left: calc(100% - 33px);
 }
 
 .hero__features {
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
   width: 100%;
+  min-width: 0;
   margin-block-start: var(--space-6);
   padding: var(--space-4) 0 0;
   border-top: 1px solid var(--color-border);
@@ -274,8 +293,10 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
+  min-width: 0;
   font-size: var(--fs-small);
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .hero__features svg {
@@ -284,30 +305,48 @@
   color: var(--color-green);
 }
 
+.hero [data-aos] {
+  will-change: transform, opacity;
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .hero__side {
+    padding-inline-end: 125px;
+  }
+
+  .hero__phone {
+    --phone-h: 460px;
+  }
+}
+
 @media (max-width: 900px) {
   .hero__stage {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    width: 100%;
     max-width: 560px;
+    margin-inline: auto;
     margin-block-start: var(--space-6);
     overflow: hidden;
     background: none;
   }
 
   .hero__side {
+    box-sizing: border-box;
     width: 100%;
     min-height: 0;
     padding: var(--space-5);
     gap: var(--space-4);
   }
 
-  /* phone sits in the middle, between the green and pink blocks */
   .hero__side--green {
     order: 0;
+    background: var(--tint-green);
   }
 
   .hero__phone {
-    --phone-h: 420px;
+    --phone-h: 340px;
 
     order: 1;
     position: relative;
@@ -315,9 +354,13 @@
     top: auto;
     transform: none;
     display: flex;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    /* top half sits on the green block, bottom half on the pink block */
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: var(--space-3) 0;
     background: linear-gradient(
       180deg,
       var(--tint-green) 0 50%,
@@ -325,15 +368,26 @@
     );
   }
 
+  .hero__phone-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .hero__phone-img {
+    display: block;
+    width: auto;
+    height: var(--phone-h);
+    max-width: min(75vw, 260px);
+    object-fit: contain;
+    margin-inline: auto;
+  }
+
   .hero__side--magenta {
     order: 2;
-  }
-
-  .hero__side--green {
-    background: var(--tint-green);
-  }
-
-  .hero__side--magenta {
     background: var(--tint-magenta);
   }
 
@@ -356,7 +410,6 @@
   }
 
   .hero__cta {
-    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-3);
@@ -370,6 +423,7 @@
   }
 
   .hero__stage {
+    width: 100%;
     border-radius: var(--radius-lg);
   }
 
@@ -378,7 +432,14 @@
   }
 
   .hero__phone {
-    --phone-h: 380px;
+    --phone-h: 300px;
+    min-height: 320px;
+    padding: var(--space-2) 0;
+  }
+
+  .hero__phone-img {
+    height: var(--phone-h);
+    max-width: min(72vw, 230px);
   }
 
   .hero__block--says .hero__block-text {
@@ -401,5 +462,14 @@
 
   .hero__features li {
     font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
   }
 }

@@ -5,6 +5,7 @@ import ComparePlans from "./ComparePlans";
 import DiscountBanner from "./DiscountBanner";
 import BillingFaq from "./BillingFaq";
 import DownloadCta from "../HowItWorks/DownloadCta";
+import DownloadMinute from "../Download/DownloadMinute";
 import "./Pricing.css";
 
 const PLANS = [
@@ -44,7 +45,7 @@ export default function Pricing({ className = "" }) {
       <section className={`section pricing ${className}`.trim()} id="pricing">
         <div className="container">
           <header className="pricing__head">
-            <h2 className="section__title">{t("pricing.title")}</h2>
+            <h1 className="section__title">{t("pricing.title")}</h1>
             <p className="section__text">{t("pricing.lead")}</p>
 
             <div
@@ -113,9 +114,7 @@ export default function Pricing({ className = "" }) {
                       </span>
                     )}
                   </p>
-                  <p className="pricing__note" aria-live="polite">
-                    {note}
-                  </p>
+                  <p className="pricing__note">{note}</p>
 
                   <Button
                     href={plan.href}
@@ -149,6 +148,7 @@ export default function Pricing({ className = "" }) {
       <DiscountBanner />
       <BillingFaq />
       <DownloadCta />
+      <DownloadMinute />
     </>
   );
 }

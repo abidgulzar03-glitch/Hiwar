@@ -15,6 +15,7 @@ const ICONS = [
 
 export default function ConversationFlowing({ lang = "en" }) {
   const { t: translate } = useTranslation();
+
   const t = translate("conversationFlowing", {
     lng: lang,
     returnObjects: true,
@@ -23,11 +24,25 @@ export default function ConversationFlowing({ lang = "en" }) {
   return (
     <section className="flow" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <div className="container">
-        <h2 className="flow__title">{t.title}</h2>
+        <h2
+          className="flow__title"
+          data-aos="fade-up"
+          data-aos-duration="900"
+          data-aos-once="false"
+        >
+          {t.title}
+        </h2>
 
         <ul className="flow__grid">
           {t.items.map((item, i) => (
-            <li key={item.title} className="flow__item">
+            <li
+              key={item.title}
+              className="flow__item"
+              data-aos="fade-up"
+              data-aos-duration="800"
+              data-aos-delay={i * 120}
+              data-aos-once="false"
+            >
               <svg
                 width="22"
                 height="22"

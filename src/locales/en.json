@@ -804,5 +804,296 @@
         "a": "Refunds are handled by the App Store or Google Play under their policies. You can also try Pro free for 7 days before you pay. If you need help, contact us."
       }
     ]
+  },
+  "download": {
+    "hero": {
+      "title": [
+        "Get Hiwar on",
+        "your phone."
+      ],
+      "lead": "Free on iPhone and Android. Your first translated conversation is a minute away.",
+      "downloadFor": "Download for",
+      "iphone": "iPhone",
+      "android": "Android",
+      "textLabel": "Or text a download link to your phone",
+      "phoneLabel": "Phone number",
+      "sendLink": "Send link",
+      "privacy": "We send one message and never use your number for marketing.",
+      "sent": "Link sent. Check your messages.",
+      "invalid": "Enter a valid phone number.",
+      "failed": "We couldn’t send the link. Please try again.",
+      "scan": "Scan with your camera",
+      "qrAlt": "QR code to download Hiwar"
+    },
+    "needs": {
+      "title": "What you need.",
+      "items": [
+        {
+          "title": "iPhone",
+          "description": "iOS 16 or later"
+        },
+        {
+          "title": "Android",
+          "description": "Android 10 or later"
+        },
+        {
+          "title": "Earbuds",
+          "description": "AirPods, AirPods Pro or most Bluetooth earbuds with a microphone in each earbud"
+        },
+        {
+          "title": "Internet",
+          "description": "Needed for online mode. Offline packs work without it."
+        }
+      ]
+    },
+    "firstMinute": {
+      "title": "Your first minute.",
+      "steps": [
+        {
+          "title": "Open the app and choose your language",
+          "description": "That is the language you will hear."
+        },
+        {
+          "title": "Connect your AirPods",
+          "description": "Hiwar detects the left and right earbud separately."
+        },
+        {
+          "title": "Give one earbud away and talk",
+          "description": "Each of you hears the other in your own language."
+        }
+      ]
+    },
+    "whatsNew": {
+      "title": "What’s new",
+      "version": "Version 1.4",
+      "items": [
+        "Lebanese Arabic, including sentences that mix in English and French",
+        "Offline packs are now up to 30% smaller",
+        "Large text mode for live captions",
+        "Pause the translation by tapping your earbud"
+      ],
+      "notes": "See all release notes"
+    }
+  },
+  "about": {
+    "greetings": [
+      {
+        "label": "English",
+        "text": "Hi,",
+        "lang": "en"
+      },
+      {
+        "label": "Arabic",
+        "text": "kifak,",
+        "lang": "ar-Latn"
+      },
+      {
+        "label": "French",
+        "text": "ça va?",
+        "lang": "fr"
+      }
+    ],
+    "title": "Built for a world that switches languages mid-sentence.",
+    "text": "In Lebanon, a single greeting can hold three languages. That is where Hiwar started: with conversations that cross languages without slowing down.",
+    "mission": {
+      "label": "Our mission",
+      "title": [
+        "Anyone should be able to talk",
+        "to anyone, in their own words."
+      ]
+    },
+    "why": {
+      "title": "Why we started.",
+      "paragraphs": [
+        "At a single café table in Beirut you can hear Arabic, English, French and Armenian. Translation apps made those conversations slower: type, wait, hand over the phone, repeat.",
+        "We wanted something that stays out of the way. No screens to pass around, no buttons between turns. Just a voice in your ear, in your language, while the other person is still talking."
+      ]
+    },
+    "believe": {
+      "title": "What we believe.",
+      "items": [
+        {
+          "title": [
+            "People first,",
+            "technology second"
+          ],
+          "text": "Hiwar should disappear into the conversation. If people look at the phone more than at each other, we have failed."
+        },
+        {
+          "title": [
+            "Every dialect counts"
+          ],
+          "text": "We invest in the way people actually speak, starting with Arabic dialects that big platforms overlook."
+        },
+        {
+          "title": [
+            "Privacy is",
+            "not a setting"
+          ],
+          "text": "We collect as little as possible and explain everything we do in plain language."
+        },
+        {
+          "title": [
+            "Accessible",
+            "to everyone"
+          ],
+          "text": "Large text, clear audio and fair prices, with discounts for NGOs and schools."
+        }
+      ]
+    },
+    "careers": {
+      "title": "Help us build it.",
+      "text": "A small team in Beirut and remote. We hire for curiosity about language.",
+      "cta": "See all roles",
+      "roles": [
+        {
+          "title": "Speech recognition engineer",
+          "team": "Machine learning",
+          "location": "Beirut or remote"
+        },
+        {
+          "title": "Arabic linguist, Levantine dialects",
+          "team": "Language",
+          "location": "Remote"
+        },
+        {
+          "title": "iOS engineer",
+          "team": "Product",
+          "location": "Beirut or remote"
+        },
+        {
+          "title": "Partnerships lead, NGOs and healthcare",
+          "team": "Growth",
+          "location": "Beirut"
+        }
+      ]
+    },
+    "press": {
+      "kit": {
+        "title": "Press kit",
+        "text": "Logos, app screenshots and product photos.",
+        "cta": "Download (ZIP, 24 MB)"
+      },
+      "media": {
+        "title": "Media enquiries",
+        "text": "Interviews, product loans and story ideas.",
+        "email": "press@hiwar.app"
+      }
+    }
+  },
+  "languagesPage": {
+    "hero": {
+      "line1": "45 languages.",
+      "line2": "12 Arabic dialects.",
+      "text": "Pick one language for each ear. Download the ones you need for offline use.",
+      "placeholder": "Search languages, for example Armenian",
+      "search": "Search"
+    },
+    "filters": {
+      "all": "All",
+      "offline": "Offline",
+      "dialects": "Arabic dialects",
+      "new": "New this month"
+    },
+    "empty": "No language matches your search.",
+    "dialects": {
+      "title": "Arabic, dialect by dialect.",
+      "text": "Choose the dialect you speak and Hiwar will understand it, and answer in it.",
+      "legendVoice": "Voice in and out",
+      "legendOffline": "Offline pack available",
+      "new": "New",
+      "voice": "Voice",
+      "offline": "Offline",
+      "online": "Online only",
+      "items": {
+        "lebanese": {
+          "name": "Lebanese",
+          "place": "Lebanon"
+        },
+        "syrian": {
+          "name": "Syrian",
+          "place": "Syria"
+        },
+        "palestinian": {
+          "name": "Palestinian",
+          "place": "Palestine"
+        },
+        "jordanian": {
+          "name": "Jordanian",
+          "place": "Jordan"
+        },
+        "egyptian": {
+          "name": "Egyptian",
+          "place": "Egypt"
+        },
+        "iraqi": {
+          "name": "Iraqi",
+          "place": "Iraq"
+        },
+        "gulf": {
+          "name": "Gulf",
+          "place": "UAE, Kuwait, Qatar, Bahrain"
+        },
+        "saudi": {
+          "name": "Saudi",
+          "place": "Saudi Arabia"
+        },
+        "moroccan": {
+          "name": "Moroccan",
+          "place": "Morocco"
+        },
+        "algerian": {
+          "name": "Algerian",
+          "place": "Algeria"
+        },
+        "tunisian": {
+          "name": "Tunisian",
+          "place": "Tunisia"
+        },
+        "msa": {
+          "name": "Modern Standard",
+          "place": "News, books and formal speech"
+        }
+      }
+    },
+    "table": {
+      "title": "All languages.",
+      "showing": "Showing {{shown}} of {{total}}",
+      "language": "Language",
+      "native": "Native name",
+      "voice": "Two-way voice",
+      "offline": "Offline pack",
+      "size": "Download size",
+      "soon": "Coming soon",
+      "yes": "Yes",
+      "showAll": "Show all {{total}} languages"
+    },
+    "request": {
+      "title": "Don’t see your language?",
+      "text": "Tell us which language or dialect you need. We add new ones based on requests.",
+      "language": "Language or dialect",
+      "email": "Email (optional)",
+      "send": "Send request",
+      "sent": "Thanks, your request was sent.",
+      "error": "Your request could not be sent. Please try again."
+    },
+    "names": {
+      "ar": "Arabic",
+      "hy": "Armenian",
+      "bn": "Bengali",
+      "zh": "Chinese (Mandarin)",
+      "nl": "Dutch",
+      "en": "English",
+      "fr": "French",
+      "de": "German",
+      "el": "Greek",
+      "hi": "Hindi",
+      "it": "Italian",
+      "ja": "Japanese",
+      "fa": "Persian",
+      "ru": "Russian",
+      "es": "Spanish",
+      "tr": "Turkish"
+    }
   }
 }

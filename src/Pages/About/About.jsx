@@ -1,0 +1,44 @@
+import { useTranslation } from "react-i18next";
+import "./About.css";
+import OurMission from "./OurMission";
+import WhyWeStarted from "./WhyWeStarted";
+import WhatWeBelieve from "./WhatWeBelieve";
+import HelpUsBuild from "./HelpUsBuild";
+import PressMedia from "./PressMedia";
+
+const TONES = ["green", "magenta", "sun"];
+
+export default function About() {
+  const { t } = useTranslation();
+  const greetings = t("about.greetings", { returnObjects: true });
+
+  return (
+    <main className="about">
+      <section className="about-hero">
+        <div className="about-hero__inner">
+          <ul className="about-greetings">
+            {greetings.map((g, i) => (
+              <li className="about-greeting" data-tone={TONES[i]} key={g.label}>
+                <span className="about-greeting__label">{g.label}</span>
+                <span className="about-greeting__word" lang={g.lang} dir="auto">
+                  {g.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="about-intro">
+            <h1 className="about-intro__title">{t("about.title")}</h1>
+            <p className="about-intro__text">{t("about.text")}</p>
+          </div>
+        </div>
+      </section>
+
+      <OurMission />
+      <WhyWeStarted />
+      <WhatWeBelieve />
+      <HelpUsBuild />
+      <PressMedia />
+    </main>
+  );
+}

@@ -1,0 +1,113 @@
+.dl-minute__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.dl-steps {
+  margin-block-start: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dl-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.dl-steps__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.dl-steps h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.dl-steps p {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.dl-news {
+  padding: var(--space-5);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--hw-shadow-card);
+}
+
+.dl-news header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--space-4);
+}
+
+.dl-news h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dl-news__badge {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--hw-cedar-100);
+  color: var(--hw-cedar-600);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.dl-news ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dl-news li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--fs-small);
+}
+
+.dl-news__tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-block-start: 3px;
+  border-radius: 50%;
+  background: var(--tint-green);
+  color: var(--color-green);
+}
+
+.dl-news__link {
+  display: block;
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .dl-minute__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+}

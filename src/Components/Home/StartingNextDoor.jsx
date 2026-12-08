@@ -53,7 +53,7 @@ const LANGUAGES = [
 
 const VISIBLE_COUNT = 24;
 
-export default function StartingNextDoor({ languagesHref = "#languages" }) {
+export default function StartingNextDoor({ languagesHref = "/languages" }) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
@@ -61,12 +61,18 @@ export default function StartingNextDoor({ languagesHref = "#languages" }) {
   const title = Array.isArray(raw) ? raw : [raw];
 
   const visible = expanded ? LANGUAGES : LANGUAGES.slice(0, VISIBLE_COUNT);
+
   const remaining = LANGUAGES.length - VISIBLE_COUNT;
 
   return (
     <section className="section section--mist next-door">
       <div className="container next-door__layout">
-        <div className="section__head section__head--stacked next-door__intro">
+        <div
+          className="section__head section__head--stacked next-door__intro"
+          data-aos="fade-right"
+          data-aos-duration="900"
+          data-aos-once="false"
+        >
           <h2 className="section__title">
             {title.map((line, i) => (
               <span
@@ -77,7 +83,9 @@ export default function StartingNextDoor({ languagesHref = "#languages" }) {
               </span>
             ))}
           </h2>
+
           <p className="section__text">{t("startingNextDoor.text")}</p>
+
           <Button
             variant="ghost"
             href={languagesHref}
@@ -87,14 +95,27 @@ export default function StartingNextDoor({ languagesHref = "#languages" }) {
           </Button>
         </div>
 
-        <ul className="tags next-door__languages">
-          {visible.map(({ code, name, channel }) => (
-            <li key={code}>
+        <ul
+          className="tags next-door__languages"
+          data-aos="fade-up"
+          data-aos-duration="900"
+          data-aos-delay="150"
+          data-aos-once="false"
+        >
+          {visible.map(({ code, name, channel }, index) => (
+            <li
+              key={code}
+              data-aos="zoom-in"
+              data-aos-duration="500"
+              data-aos-delay={(index % 8) * 60}
+              data-aos-once="false"
+            >
               <Chip channel={channel} lang={code}>
                 {name}
               </Chip>
             </li>
           ))}
+
           <li>
             <button
               type="button"

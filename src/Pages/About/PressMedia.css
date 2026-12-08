@@ -1,0 +1,69 @@
+.press-media {
+  padding-block: 0 6rem;
+  background: var(--color-bg);
+}
+
+.press-media__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.press-media .press-card {
+  gap: var(--space-3);
+  padding: 2rem;
+  background: var(--color-mist);
+  border-color: transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+.press-card .press-card__title {
+  margin-block-start: var(--space-3);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: var(--lh-h3);
+  color: var(--color-ink);
+}
+
+.press-card .press-card__text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.press-card .press-card__button {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-small);
+}
+
+.press-card__mail {
+  display: inline-block;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-block-end: 1px solid var(--hw-line-2);
+}
+
+.press-card__mail:hover {
+  color: var(--color-green);
+  border-color: currentColor;
+}
+
+@media (max-width: 760px) {
+  .press-media {
+    padding-block: 0 var(--space-8);
+  }
+
+  .press-media__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .press-media .press-card {
+    padding: var(--space-5);
+  }
+}

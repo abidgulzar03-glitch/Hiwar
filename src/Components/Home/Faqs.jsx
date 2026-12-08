@@ -16,7 +16,11 @@ export default function Faqs({ helpHref = "#support" }) {
   return (
     <section className="section section--mist faqs">
       <div className="container faqs__layout">
-        <div className="section__head section__head--stacked faqs__intro">
+        <div
+          className="section__head section__head--stacked faqs__intro"
+          data-aos="fade-up"
+          data-aos-duration="900"
+        >
           <h2 className="section__title">
             {title.map((line, i) => (
               <span key={i} className="faqs__line">
@@ -24,7 +28,9 @@ export default function Faqs({ helpHref = "#support" }) {
               </span>
             ))}
           </h2>
+
           <p className="section__text">{t("faqs.text")}</p>
+
           <a href={helpHref} className="faqs__link">
             {t("faqs.cta")}
           </a>
@@ -33,8 +39,15 @@ export default function Faqs({ helpHref = "#support" }) {
         <ul className="faqs__list">
           {list.map(({ q, a }, i) => {
             const open = openIndex === i;
+
             return (
-              <li key={q} className={`faq${open ? " faq--open" : ""}`}>
+              <li
+                key={q}
+                className={`faq${open ? " faq--open" : ""}`}
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay={i * 100}
+              >
                 <h3>
                   <button
                     type="button"
@@ -48,6 +61,7 @@ export default function Faqs({ helpHref = "#support" }) {
                     <Icon name={open ? "minus" : "plus"} size={18} />
                   </button>
                 </h3>
+
                 <div
                   id={`faq-panel-${i}`}
                   className="faq__panel"

@@ -1,0 +1,60 @@
+.request-lang {
+  padding-block-end: 6rem;
+}
+
+/* Keeps space above the box when the table is hidden by a filter */
+div:not(:has(.all-lang)) + .request-lang {
+  padding-block-start: 6rem;
+}
+
+.request-lang__box {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-7) 3.5rem;
+  background: var(--color-mist);
+  border-radius: var(--radius-xl);
+}
+
+.request-lang__title {
+  font-size: 2.5rem;
+}
+
+.request-lang__text {
+  margin-block-start: var(--space-3);
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+}
+
+.request-lang__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+
+.request-lang__form .btn {
+  padding-inline: var(--space-5);
+}
+
+.request-lang__status {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 1100px) {
+  .request-lang__box {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .request-lang__box {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .request-lang__form {
+    grid-template-columns: 1fr;
+  }
+}

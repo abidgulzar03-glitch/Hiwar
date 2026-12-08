@@ -1,0 +1,109 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Icon } from "../../Components/ui";
+import { INITIAL_ROWS } from "./LanguagesData";
+import "./AllLanguages.css";
+
+const KEY = "languagesPage.table";
+const COLUMNS = ["language", "native", "voice", "offline", "size"];
+const EMPTY = [];
+
+export default function AllLanguages({ languages = EMPTY }) {
+  const { t } = useTranslation();
+  const [expandedFor, setExpandedFor] = useState(null);
+
+  const showAll = expandedFor === languages;
+  const total = languages.length;
+
+  const rows = showAll ? languages : languages.slice(0, INITIAL_ROWS);
+
+  const tick = (label) => (
+    <span className="all-lang__tick" role="img" aria-label={label}>
+      <Icon name="check" size={12} aria-hidden="true" />
+    </span>
+  );
+
+  return (
+    <section className="all-lang">
+      <div className="container">
+        <div className="all-lang__head">
+          <h2>{t(`${KEY}.title`)}</h2>
+
+          <p className="all-lang__count" aria-live="polite">
+            {t(`${KEY}.showing`, { shown: rows.length, total })}
+          </p>
+        </div>
+
+        {total > 0 ? (
+          <>
+            <div className="all-lang__scroll">
+              <table className="all-lang__table">
+                <thead>
+                  <tr>
+                    {COLUMNS.map((column) => (
+                      <th scope="col" key={column}>
+                        {t(`${KEY}.${column}`)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {rows.map((language) => {
+                    const hasOffline = language.size != null;
+
+                    return (
+                      <tr key={language.code}>
+                        <th scope="row">
+                          {t(`languagesPage.names.${language.code}`)}
+                        </th>
+
+                        <td>
+                          <bdi lang={language.code}>{language.native}</bdi>
+                        </td>
+
+                        <td>{tick(t(`${KEY}.yes`))}</td>
+
+                        <td>
+                          {hasOffline
+                            ? tick(t(`${KEY}.yes`))
+                            : t(`${KEY}.soon`)}
+                        </td>
+
+                        <td>
+                          <bdi dir="ltr">
+                            {hasOffline ? `${language.size} MB` : "—"}
+                          </bdi>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {total > INITIAL_ROWS && (
+              <button
+                type="button"
+                className="btn btn--ghost all-lang__more"
+                aria-expanded={showAll}
+                onClick={() => setExpandedFor(showAll ? null : languages)}
+              >
+                {showAll
+                  ? t(`${KEY}.showLess`, { defaultValue: "Show less" })
+                  : t(`${KEY}.showAll`, {
+                      total,
+                      defaultValue: `Show all ${total} languages`,
+                    })}
+              </button>
+            )}
+          </>
+        ) : (
+          <p className="lang-empty">
+            {t("languagesPage.noResults", "No languages found.")}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}

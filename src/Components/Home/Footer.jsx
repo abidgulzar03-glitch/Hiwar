@@ -4,8 +4,8 @@ import "./Footer.css";
 import "../ui/ui.css";
 
 const COLUMN_HREFS = [
-  ["/how-it-works", "/features", "/languages", "#pricing", "#download"],
-  ["#about", "#careers", "#press", "#contact"],
+  ["/how-it-works", "/features", "/languages", "/pricing", "/download"],
+  ["/about", "#careers", "#press", "/contact"],
   ["#support", "#setup", "#compatibility", "#status"],
   ["#privacy", "#terms", "#cookies"],
 ];

@@ -6,9 +6,9 @@ import "./YouTalkMore.css";
 const asArray = (value) => (Array.isArray(value) ? value : [value]);
 
 export default function YouTalkMore({
-  compareHref = "#pricing",
-  freeHref = "#download",
-  proHref = "#download",
+  compareHref = "/pricing",
+  freeHref = "/download",
+  proHref = "/download",
 }) {
   const { t } = useTranslation();
   const [selected, setSelected] = useState("pro");
@@ -23,7 +23,11 @@ export default function YouTalkMore({
   return (
     <section className="section you-talk-more">
       <div className="container you-talk-more__layout">
-        <div className="section__head section__head--stacked you-talk-more__intro">
+        <div
+          className="section__head section__head--stacked you-talk-more__intro"
+          data-aos="fade-up"
+          data-aos-duration="900"
+        >
           <h2 className="section__title">
             {title.map((line, i) => (
               <span key={i} className="you-talk-more__line">
@@ -31,18 +35,24 @@ export default function YouTalkMore({
               </span>
             ))}
           </h2>
+
           <p className="section__text">{t("youTalkMore.text")}</p>
+
           <a href={compareHref} className="you-talk-more__compare">
             {t("youTalkMore.compare")}
           </a>
         </div>
 
         <div className="you-talk-more__plans">
-          {plans.map(({ key, href, popular }) => {
+          {plans.map(({ key, href, popular }, index) => {
             const active = selected === key;
+
             const features = asArray(
-              t(`youTalkMore.plans.${key}.features`, { returnObjects: true }),
+              t(`youTalkMore.plans.${key}.features`, {
+                returnObjects: true,
+              }),
             );
+
             const period = t(`youTalkMore.plans.${key}.period`);
 
             return (
@@ -51,9 +61,13 @@ export default function YouTalkMore({
                 className={`plan${active ? " plan--active" : ""}`}
                 onClick={() => setSelected(key)}
                 onFocus={() => setSelected(key)}
+                data-aos="fade-up"
+                data-aos-duration="900"
+                data-aos-delay={index * 150}
               >
                 <header className="plan__head">
                   <h3>{t(`youTalkMore.plans.${key}.name`)}</h3>
+
                   {popular && (
                     <Chip variant="sun">{t("youTalkMore.popular")}</Chip>
                   )}

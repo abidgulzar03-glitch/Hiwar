@@ -75,3 +75,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+.next-door [data-aos] {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-door [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

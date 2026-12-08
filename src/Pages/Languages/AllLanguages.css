@@ -1,0 +1,120 @@
+.all-lang {
+  padding-block: 7.5rem 6rem;
+}
+
+.all-lang__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-end: var(--space-6);
+}
+
+.all-lang__count {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.all-lang__scroll {
+  overflow-x: auto;
+}
+
+.all-lang__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.9375rem;
+}
+
+.all-lang__table th,
+.all-lang__table td {
+  height: 4rem;
+  padding-inline: 1.25rem;
+  border-block-end: 1px solid var(--color-border);
+  text-align: start;
+}
+
+.all-lang__table thead th {
+  height: 3.25rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.all-lang__table tbody th {
+  font-weight: 500;
+}
+
+.all-lang__table th:nth-child(1) {
+  width: 25%;
+}
+
+.all-lang__table th:nth-child(2) {
+  width: 18%;
+}
+
+.all-lang__table thead th:nth-child(3),
+.all-lang__table thead th:nth-child(4),
+.all-lang__table td:nth-child(3),
+.all-lang__table td:nth-child(4) {
+  width: 19%;
+  text-align: center;
+}
+
+.all-lang__tick {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--hw-cedar-100);
+  color: var(--hw-cedar-600);
+  vertical-align: middle;
+}
+
+.all-lang .all-lang__more {
+  display: flex;
+  width: fit-content;
+  margin: var(--space-6) auto 0;
+  padding: var(--space-3) var(--space-5);
+  border-color: var(--hw-line-2);
+}
+
+@media (max-width: 760px) {
+  .all-lang {
+    padding-block: var(--space-8);
+  }
+}
+.all-lang__table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.all-lang__table tbody tr:hover {
+  background: var(--color-mist);
+}
+
+.all-lang__more {
+  border-radius: var(--radius-pill);
+}
+
+.all-lang__tick {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .all-lang__head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .all-lang__table {
+    min-width: 580px;
+  }
+
+  .all-lang__table th,
+  .all-lang__table td {
+    padding-inline: 1rem;
+  }
+}

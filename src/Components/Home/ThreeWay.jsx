@@ -44,23 +44,54 @@ function ModeIcon({ name }) {
 
 export default function ThreeWay({ lang = "en" }) {
   const { t: translate } = useTranslation();
-  const t = translate("threeWay", { lng: lang, returnObjects: true });
+
+  const t = translate("threeWay", {
+    lng: lang,
+    returnObjects: true,
+  });
+
   const isAr = lang === "ar";
 
   return (
     <section className="three-way" lang={lang} dir={isAr ? "rtl" : "ltr"}>
       <div className="container three-way__layout">
-        <div className="three-way__content">
-          <h2 className="three-way__title">{t.title}</h2>
-          <p className="three-way__subtitle">{t.subtitle}</p>
+        <div
+          className="three-way__content"
+          data-aos="fade-right"
+          data-aos-duration="1000"
+          data-aos-easing="ease-out-cubic"
+          data-aos-once="false"
+        >
+          <h2
+            className="three-way__title"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            data-aos-once="false"
+          >
+            {t.title}
+          </h2>
+
+          <p
+            className="three-way__subtitle"
+            data-aos="fade-up"
+            data-aos-delay="200"
+            data-aos-once="false"
+          >
+            {t.subtitle}
+          </p>
 
           <div className="three-way__modes">
-            {MODES.map((key) => (
+            {MODES.map((key, index) => (
               <div
                 key={key}
                 className={`three-way__mode ${
                   key === HIGHLIGHTED ? "is-active" : ""
                 }`}
+                data-aos="fade-up"
+                data-aos-duration="850"
+                data-aos-delay={300 + index * 160}
+                data-aos-easing="ease-out-cubic"
+                data-aos-once="false"
               >
                 <span className="three-way__icon">
                   <ModeIcon name={key} />
@@ -83,13 +114,21 @@ export default function ThreeWay({ lang = "en" }) {
           </div>
         </div>
 
-        <div className="three-way__preview">
+        <div
+          className="three-way__preview"
+          data-aos="fade-left"
+          data-aos-duration="1100"
+          data-aos-delay="200"
+          data-aos-easing="ease-out-cubic"
+          data-aos-once="false"
+        >
           <img
             className="three-way__image"
             src={IMAGES[isAr ? "ar" : "en"]}
             alt={t.title}
             width="280"
             height="540"
+            loading="lazy"
           />
         </div>
       </div>

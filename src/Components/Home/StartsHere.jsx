@@ -21,7 +21,13 @@ export default function StartsHere({
   return (
     <section className="section starts-here">
       <div className="container">
-        <div className="starts-here__box">
+        <div
+          className="starts-here__box"
+          data-aos="zoom-in"
+          data-aos-duration="1100"
+          data-aos-delay="100"
+          data-aos-easing="ease-out-cubic"
+        >
           <div className="starts-here__copy">
             <h2 className="section__title">
               {title.map((line, i) => (
@@ -30,6 +36,7 @@ export default function StartsHere({
                 </span>
               ))}
             </h2>
+
             <p className="section__text">{t("startsHere.text")}</p>
 
             <div className="row starts-here__stores">
