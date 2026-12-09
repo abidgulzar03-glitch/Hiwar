@@ -96,7 +96,14 @@ export default function NavBar({ lang = "en", onSwitchLanguage }) {
         dir={lang === "ar" ? "rtl" : "ltr"}
       >
         <div className="navbar__bar">
-          <Link to="/" className="navbar__logo" onClick={close}>
+          <Link
+            to="/"
+            className="navbar__logo"
+            onClick={() => {
+              close();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
             <img src={LOGOS[lang]} alt="" />
             <span className="navbar__name">{t.brand}</span>
           </Link>

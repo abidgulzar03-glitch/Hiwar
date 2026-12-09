@@ -125,3 +125,23 @@
     margin-inline-start: auto;
   }
 }
+
+.footer__column {
+  position: relative;
+  z-index: 2;
+}
+
+.footer__column ul,
+.footer__column li {
+  position: relative;
+}
+
+.footer__column a {
+  display: inline-block;
+  position: relative;
+  z-index: 3;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}

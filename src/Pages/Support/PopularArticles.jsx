@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../Components/ui";
 import Troubleshoot from "./TroubleShoot";
@@ -15,14 +16,14 @@ export default function PopularArticles() {
             {t("help.popular.items", { returnObjects: true }).map(
               (title, i) => (
                 <li key={title}>
-                  <a href={popularHref(i)} className="help-list__row">
+                  <Link to={popularHref(i)} className="help-list__row">
                     <span>{title}</span>
                     <Icon
-                      name="chevronLeft"
+                      name="chevronRight"
                       size={16}
                       className="help-list__arrow"
                     />
-                  </a>
+                  </Link>
                 </li>
               ),
             )}

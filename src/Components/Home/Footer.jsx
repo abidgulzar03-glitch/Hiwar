@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitch, Mark } from "../ui";
 import LanguageSheet from "./LanguageSheet.jsx";
@@ -38,10 +39,10 @@ export default function Footer({ lang = "en", onSwitchLanguage }) {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <a href="/" className="footer__logo">
+            <Link to="/" className="footer__logo">
               <Mark size={26} />
               {t("footer.brand")}
-            </a>
+            </Link>
 
             <p>{t("footer.tagline")}</p>
           </div>
@@ -51,11 +52,15 @@ export default function Footer({ lang = "en", onSwitchLanguage }) {
               <h3>{title}</h3>
 
               <ul>
-                {links.map((label, i) => (
-                  <li key={label}>
-                    <a href={COLUMN_HREFS[c]?.[i] || "#"}>{label}</a>
-                  </li>
-                ))}
+                {links.map((label, i) => {
+                  const href = COLUMN_HREFS[c]?.[i] || "#";
+
+                  return (
+                    <li key={label}>
+                      <Link to={href}>{label}</Link>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           ))}

@@ -1,27 +1,21 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon, Chip } from "../../Components/ui";
 
+const scrollToResults = () =>
+  document
+    .getElementById("help-results")
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+
 export default function HelpHero({ query, onQuery }) {
   const { t } = useTranslation();
-  const [draft, setDraft] = useState(query);
 
-  const change = (v) => {
-    setDraft(v);
-    onQuery(v);
-  };
   const submit = (e) => {
     e.preventDefault();
-    onQuery(draft);
-    document
-      .getElementById("help-results")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToResults();
   };
   const pick = (label) => {
-    change(label);
-    document
-      .getElementById("help-results")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    onQuery(label);
+    scrollToResults();
   };
 
   return (
@@ -34,7 +28,7 @@ export default function HelpHero({ query, onQuery }) {
           <input
             type="search"
             value={query}
-            onChange={(e) => change(e.target.value)}
+            onChange={(e) => onQuery(e.target.value)}
             placeholder={t("help.hero.placeholder")}
             aria-label={t("help.hero.placeholder")}
           />

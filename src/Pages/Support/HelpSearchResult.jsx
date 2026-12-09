@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../Components/ui";
 import { CONTACT } from "./HelpData";
@@ -25,17 +26,17 @@ export default function HelpSearchResults({ query, results, onClear }) {
           <ul className="help-list">
             {results.map((a) => (
               <li key={`${a.href}:${a.title}`}>
-                <a href={a.href} className="help-list__row">
+                <Link to={a.href} className="help-list__row">
                   <span>
                     {a.title}
                     <small>{a.category}</small>
                   </span>
                   <Icon
-                    name="chevronLeft"
+                    name="chevronRight"
                     size={16}
                     className="help-list__arrow"
                   />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

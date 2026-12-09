@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../Components/ui";
 import {
@@ -19,7 +20,9 @@ export default function HelpCategories() {
               <Icon name={CATEGORY_ICONS[id]} size={18} />
             </span>
             <h2 className="help-cat__title">
-              <a href={categoryHref(id)}>{t(`help.categories.${id}.title`)}</a>
+              <Link to={categoryHref(id)}>
+                {t(`help.categories.${id}.title`)}
+              </Link>
             </h2>
             <p className="help-cat__count">
               {t(`help.categories.${id}.count`)}
@@ -28,7 +31,7 @@ export default function HelpCategories() {
               {t(`help.categories.${id}.links`, { returnObjects: true }).map(
                 (link, i) => (
                   <li key={link}>
-                    <a href={articleHref(id, i)}>{link}</a>
+                    <Link to={articleHref(id, i)}>{link}</Link>
                   </li>
                 ),
               )}
