@@ -118,5 +118,10 @@
 
   .footer__tools {
     gap: var(--space-3) var(--space-4);
+    width: 100%;
+  }
+
+  .footer__tools .language-switch {
+    margin-inline-start: auto;
   }
 }

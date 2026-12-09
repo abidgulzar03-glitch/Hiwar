@@ -16,11 +16,7 @@ export default function Faqs({ helpHref = "#support" }) {
   return (
     <section className="section section--mist faqs">
       <div className="container faqs__layout">
-        <div
-          className="section__head section__head--stacked faqs__intro"
-          data-aos="fade-up"
-          data-aos-duration="900"
-        >
+        <div className="section__head section__head--stacked faqs__intro">
           <h2 className="section__title">
             {title.map((line, i) => (
               <span key={i} className="faqs__line">
@@ -41,13 +37,7 @@ export default function Faqs({ helpHref = "#support" }) {
             const open = openIndex === i;
 
             return (
-              <li
-                key={q}
-                className={`faq${open ? " faq--open" : ""}`}
-                data-aos="fade-up"
-                data-aos-duration="800"
-                data-aos-delay={i * 100}
-              >
+              <li key={q} className={`faq${open ? " faq--open" : ""}`}>
                 <h3>
                   <button
                     type="button"

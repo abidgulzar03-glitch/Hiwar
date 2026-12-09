@@ -1,12 +1,14 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitch, Mark } from "../ui";
+import LanguageSheet from "./LanguageSheet.jsx";
 import "./Footer.css";
 import "../ui/ui.css";
 
 const COLUMN_HREFS = [
   ["/how-it-works", "/features", "/languages", "/pricing", "/download"],
   ["/about", "#careers", "#press", "/contact"],
-  ["#support", "#setup", "#compatibility", "#status"],
+  ["/support", "#setup", "#compatibility", "#status"],
   ["#privacy", "#terms", "#cookies"],
 ];
 
@@ -18,25 +20,36 @@ const SOCIALS = [
 
 export default function Footer({ lang = "en", onSwitchLanguage }) {
   const { t } = useTranslation();
+  const [langSheetOpen, setLangSheetOpen] = useState(false);
 
   const raw = t("footer.columns", { returnObjects: true });
   const columns = Array.isArray(raw) ? raw : [];
+
+  const pickLanguage = (next) => {
+    if (next !== lang) {
+      onSwitchLanguage?.(next);
+    }
+
+    setLangSheetOpen(false);
+  };
 
   return (
     <footer className="footer section--night">
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <a href="#" className="footer__logo">
+            <a href="/" className="footer__logo">
               <Mark size={26} />
               {t("footer.brand")}
             </a>
+
             <p>{t("footer.tagline")}</p>
           </div>
 
           {columns.map(({ title, links }, c) => (
             <nav key={title} className="footer__column" aria-label={title}>
               <h3>{title}</h3>
+
               <ul>
                 {links.map((label, i) => (
                   <li key={label}>
@@ -50,7 +63,9 @@ export default function Footer({ lang = "en", onSwitchLanguage }) {
 
         <div className="footer__bottom">
           <p className="footer__legal">
-            {t("footer.legal", { year: new Date().getFullYear() })}
+            {t("footer.legal", {
+              year: new Date().getFullYear(),
+            })}
           </p>
 
           <div className="footer__tools">
@@ -61,10 +76,21 @@ export default function Footer({ lang = "en", onSwitchLanguage }) {
                 </li>
               ))}
             </ul>
-            <LanguageSwitch lang={lang} onSwitch={onSwitchLanguage} />
+
+            <LanguageSwitch
+              lang={lang}
+              onSwitch={() => setLangSheetOpen(true)}
+            />
           </div>
         </div>
       </div>
+
+      <LanguageSheet
+        open={langSheetOpen}
+        lang={lang}
+        onClose={() => setLangSheetOpen(false)}
+        onSelect={pickLanguage}
+      />
     </footer>
   );
 }

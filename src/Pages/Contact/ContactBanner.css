@@ -1,0 +1,62 @@
+.contact-banner {
+  padding-block-end: 6rem;
+}
+
+.contact-banner__box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: 2rem 2.5rem;
+  background: var(--tint-magenta);
+  border: 1px solid var(--hw-bougainvillea-100);
+  border-radius: var(--radius-lg);
+}
+
+.contact-banner__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--color-white);
+  color: var(--color-magenta);
+}
+
+.contact-banner__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-banner .contact-banner__title {
+  font-size: 1.5rem;
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.contact-banner__text {
+  max-width: none;
+  margin-block-start: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.contact-banner .contact-banner__cta {
+  flex: none;
+  padding: var(--space-4) var(--space-6);
+}
+
+@media (max-width: 760px) {
+  .contact-banner {
+    padding-block-end: var(--space-8);
+  }
+
+  .contact-banner__box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-5);
+  }
+
+  .contact-banner__cta {
+    width: 100%;
+  }
+}

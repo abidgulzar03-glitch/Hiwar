@@ -377,8 +377,6 @@
   }
 }
 
-/* ACCESSIBILITY */
-
 @media (prefers-reduced-motion: reduce) {
   .navbar__menu,
   .navbar__row,

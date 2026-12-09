@@ -15,6 +15,7 @@
   align-items: center;
   gap: 2px;
   height: 18px;
+  direction: ltr;
 }
 
 .wave i {

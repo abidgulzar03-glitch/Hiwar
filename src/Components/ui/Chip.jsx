@@ -1,4 +1,5 @@
 export default function Chip({
+  as: Tag = "span",
   children,
   variant,
   channel,
@@ -15,8 +16,8 @@ export default function Chip({
     .join(" ");
 
   return (
-    <span className={classes} data-channel={channel || undefined} {...props}>
+    <Tag className={classes} data-channel={channel || undefined} {...props}>
       {children}
-    </span>
+    </Tag>
   );
 }

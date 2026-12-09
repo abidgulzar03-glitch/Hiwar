@@ -25,6 +25,7 @@ import Pricing from "./Pages/Pricing/Pricing";
 import Download from "./Pages/Download/Download";
 import About from "./Pages/About/About";
 import Contact from "./Pages/Contact/Contact";
+import Support from "./Pages/Support/Support";
 
 import "./global.css";
 
@@ -116,6 +117,7 @@ export default function App() {
         <Route path="/download" element={<Download />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/support" element={<Support />} />
       </Route>
     </Routes>
   );

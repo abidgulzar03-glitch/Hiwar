@@ -2,11 +2,18 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../ui";
 import "./ThreeSteps.css";
 
-const stepImages = [
-  "/Home/En/home-step-1-connect@2x.png",
-  "/Home/En/home-step-2-languages@2x.png",
-  "/Home/En/home-step-3-talk@2x.png",
-];
+const stepImages = {
+  en: [
+    "/Home/En/home-step-1-connect@2x.png",
+    "/Home/En/home-step-2-languages@2x.png",
+    "/Home/En/home-step-3-talk@2x.png",
+  ],
+  ar: [
+    "/Home/Ar/home-step-1-connect@2x.png",
+    "/Home/Ar/home-step-2-languages@2x.png",
+    "/Home/Ar/home-step-3-talk@2x.png",
+  ],
+};
 
 const animations = ["zoom-in", "fade-up", "flip-up"];
 
@@ -17,6 +24,8 @@ export default function ThreeSteps({ lang = "en" }) {
     lng: lang,
     returnObjects: true,
   });
+
+  const images = stepImages[lang] || stepImages.en;
 
   return (
     <section
@@ -61,7 +70,7 @@ export default function ThreeSteps({ lang = "en" }) {
 
               <div className="three-steps__card">
                 <img
-                  src={stepImages[index]}
+                  src={images[index]}
                   alt={step.title}
                   className="three-steps__image"
                   loading="lazy"

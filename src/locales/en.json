@@ -1095,5 +1095,57 @@
       "es": "Spanish",
       "tr": "Turkish"
     }
+  },
+"contact": {
+  "hero": {
+    "title": "Talk to a person.",
+    "text": "Questions, partnerships or press. We reply within one business day, in Arabic or English."
+  },
+  "form": {
+    "name": "Full name",
+    "namePlaceholder": "Enter your full name",
+    "email": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "phone": "Phone (optional)",
+    "topic": "Topic",
+    "topics": {
+      "support": "Product support",
+      "business": "Business and partnerships",
+      "press": "Press",
+      "other": "Something else"
+    },
+    "reply": "Reply to me in",
+    "message": "Message",
+    "messagePlaceholder": "Tell us how we can help you...",
+    "consent": "I agree to the privacy policy. We only use your details to reply to this message.",
+    "send": "Send message",
+    "sending": "Sending...",
+    "sent": "Thanks, your message was sent. We reply within one business day.",
+    "error": "Your message could not be sent. Please try again."
+  },
+  "info": {
+    "support": {
+      "title": "Product support",
+      "text": "Fastest answers are in the help center and live chat.",
+      "link": "Visit the help center"
+    },
+    "business": {
+      "title": "Business and NGOs",
+      "text": "Plans for hotels, clinics, schools and aid organisations."
+    },
+    "press": {
+      "title": "Press",
+      "text": "Interviews, product loans and the press kit."
+    },
+    "office": {
+      "title": "Office",
+      "text": "Beirut, Lebanon. Visits by appointment.",
+      "link": "Get directions"
+    }
+  },
+  "banner": {
+    "title": "Hiwar for hotels, clinics and NGOs",
+    "text": "See how teams use shared devices at the front desk in a 20-minute demo.",
+    "cta": "Book a demo"
   }
-}
+}}
