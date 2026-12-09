@@ -1096,56 +1096,166 @@
       "tr": "Turkish"
     }
   },
-"contact": {
-  "hero": {
-    "title": "Talk to a person.",
-    "text": "Questions, partnerships or press. We reply within one business day, in Arabic or English."
-  },
-  "form": {
-    "name": "Full name",
-    "namePlaceholder": "Enter your full name",
-    "email": "Email address",
-    "emailPlaceholder": "you@example.com",
-    "phone": "Phone (optional)",
-    "topic": "Topic",
-    "topics": {
-      "support": "Product support",
-      "business": "Business and partnerships",
-      "press": "Press",
-      "other": "Something else"
+  "contact": {
+    "hero": {
+      "title": "Talk to a person.",
+      "text": "Questions, partnerships or press. We reply within one business day, in Arabic or English."
     },
-    "reply": "Reply to me in",
-    "message": "Message",
-    "messagePlaceholder": "Tell us how we can help you...",
-    "consent": "I agree to the privacy policy. We only use your details to reply to this message.",
-    "send": "Send message",
-    "sending": "Sending...",
-    "sent": "Thanks, your message was sent. We reply within one business day.",
-    "error": "Your message could not be sent. Please try again."
-  },
-  "info": {
-    "support": {
-      "title": "Product support",
-      "text": "Fastest answers are in the help center and live chat.",
-      "link": "Visit the help center"
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "topic": "Topic",
+      "topics": {
+        "support": "Product support",
+        "business": "Business and partnerships",
+        "press": "Press",
+        "other": "Something else"
+      },
+      "reply": "Reply to me in",
+      "message": "Message",
+      "consent": "I agree to the privacy policy. We only use your details to reply to this message.",
+      "send": "Send message",
+      "sent": "Thanks, your message was sent. We reply within one business day.",
+      "error": "Your message could not be sent. Please try again."
     },
-    "business": {
-      "title": "Business and NGOs",
-      "text": "Plans for hotels, clinics, schools and aid organisations."
+    "info": {
+      "support": {
+        "title": "Product support",
+        "text": "Fastest answers are in the help center and live chat.",
+        "link": "Visit the help center"
+      },
+      "business": {
+        "title": "Business and NGOs",
+        "text": "Plans for hotels, clinics, schools and aid organisations."
+      },
+      "press": {
+        "title": "Press",
+        "text": "Interviews, product loans and the press kit."
+      },
+      "office": {
+        "title": "Office",
+        "text": "Beirut, Lebanon. Visits by appointment.",
+        "link": "Get directions"
+      }
     },
-    "press": {
-      "title": "Press",
-      "text": "Interviews, product loans and the press kit."
-    },
-    "office": {
-      "title": "Office",
-      "text": "Beirut, Lebanon. Visits by appointment.",
-      "link": "Get directions"
+    "banner": {
+      "title": "Hiwar for hotels, clinics and NGOs",
+      "text": "See how teams use shared devices at the front desk in a 20-minute demo.",
+      "cta": "Book a demo"
     }
   },
-  "banner": {
-    "title": "Hiwar for hotels, clinics and NGOs",
-    "text": "See how teams use shared devices at the front desk in a 20-minute demo.",
-    "cta": "Book a demo"
+  "help": {
+    "hero": {
+      "title": "How can we help?",
+      "placeholder": "Search the help center",
+      "button": "Search",
+      "popular": "Popular:",
+      "chips": [
+        "Pairing AirPods",
+        "Offline packs",
+        "Change language",
+        "Cancel subscription"
+      ]
+    },
+    "search": {
+      "results_one": "{{count}} result for “{{query}}”",
+      "results_other": "{{count}} results for “{{query}}”",
+      "clear": "Clear search",
+      "empty": "We couldn't find an article for that. Try another word, or ask a person.",
+      "contact": "Contact support"
+    },
+    "categories": {
+      "start": {
+        "title": "Getting started",
+        "count": "8 articles",
+        "links": [
+          "Set up Hiwar in a minute",
+          "Choose your language"
+        ]
+      },
+      "earbuds": {
+        "title": "Earbuds and Bluetooth",
+        "count": "14 articles",
+        "links": [
+          "Connect AirPods to Hiwar",
+          "Use other Bluetooth earbuds"
+        ]
+      },
+      "languages": {
+        "title": "Languages and dialects",
+        "count": "11 articles",
+        "links": [
+          "Swap which ear hears which language",
+          "Set your Arabic dialect"
+        ]
+      },
+      "offline": {
+        "title": "Offline mode",
+        "count": "6 articles",
+        "links": [
+          "Download a language pack",
+          "Free up storage space"
+        ]
+      },
+      "billing": {
+        "title": "Account and billing",
+        "count": "9 articles",
+        "links": [
+          "Cancel or change your plan",
+          "Get a receipt"
+        ]
+      },
+      "privacy": {
+        "title": "Privacy and security",
+        "count": "7 articles",
+        "links": [
+          "What happens to my audio?",
+          "Delete your conversations"
+        ]
+      }
+    },
+    "popular": {
+      "title": "Popular articles",
+      "items": [
+        "Connect your AirPods to Hiwar",
+        "Why is there a short delay?",
+        "Download a language for offline use",
+        "Use Hiwar in a noisy place",
+        "Share a transcript as a PDF",
+        "Use Listen mode in a lecture"
+      ]
+    },
+    "trouble": {
+      "badge": "Troubleshooting",
+      "title": "Hiwar can’t find your AirPods?",
+      "steps": [
+        "Put both earbuds in the case and close the lid for 15 seconds.",
+        "Turn Bluetooth off and on again in your phone’s settings.",
+        "Open Hiwar, put the earbuds in and tap Connect."
+      ],
+      "question": "Did this solve it?",
+      "yes": "Yes",
+      "no": "No, contact support",
+      "thanks": "Glad it works. Happy talking!"
+    },
+    "contact": {
+      "title": "Still need help?",
+      "text": "Real people, in Arabic or English. Monday to Saturday, 9:00 to 18:00 Beirut time.",
+      "chat": {
+        "title": "Live chat",
+        "text": "Usually answered in under 5 minutes during opening hours.",
+        "cta": "Start a chat"
+      },
+      "whatsapp": {
+        "title": "WhatsApp",
+        "text": "Message us and keep the conversation on your phone.",
+        "cta": "Open WhatsApp"
+      },
+      "email": {
+        "title": "Email",
+        "text": "For detailed questions. We reply within one business day."
+      }
+    }
   }
-}}
+}

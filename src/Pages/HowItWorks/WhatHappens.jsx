@@ -4,7 +4,6 @@ import "./WhatHappens.css";
 
 const icons = [Ear, AudioLines, Languages, Volume2];
 
-// Share of the 1 second track each stage takes (matches the design)
 const widths = [12, 30, 22, 20];
 const colors = ["listen", "understand", "translate", "speak"];
 
@@ -21,29 +20,44 @@ export default function WhatHappens() {
       dir={i18n.dir()}
     >
       <div className="container">
-        <h2 className="happens__title">{t("whatHappens.title")}</h2>
-        <p className="section__text happens__subtitle">
-          {t("whatHappens.subtitle")}
-        </p>
+        <div data-aos="fade-up">
+          <h2 className="happens__title">{t("whatHappens.title")}</h2>
+
+          <p className="section__text happens__subtitle">
+            {t("whatHappens.subtitle")}
+          </p>
+        </div>
 
         <ol className="happens__stages">
           {stages.map((stage, i) => {
             const Icon = icons[i];
+
             return (
-              <li key={stage.title} className="happens__stage">
+              <li
+                key={stage.title}
+                className="happens__stage"
+                data-aos="fade-up"
+                data-aos-delay={i * 120}
+              >
                 <div className="happens__icon-row">
                   <span className="happens__icon" aria-hidden="true">
                     <Icon size={18} strokeWidth={2} />
                   </span>
                 </div>
+
                 <h3 className="happens__stage-title">{stage.title}</h3>
+
                 <p className="happens__stage-text">{stage.description}</p>
               </li>
             );
           })}
         </ol>
 
-        <div className="happens__timeline">
+        <div
+          className="happens__timeline"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
           <div className="happens__timeline-head">
             <span>{t("whatHappens.delay")}</span>
             <span>{t("whatHappens.target")}</span>

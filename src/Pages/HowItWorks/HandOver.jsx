@@ -20,11 +20,11 @@ export default function HandOver() {
       dir={i18n.dir()}
     >
       <div className="container handover__inner">
-        <div className="handover__media">
+        <div className="handover__media" data-aos="fade-right">
           <img src={imageSrc} alt={t("handOver.imageAlt")} loading="lazy" />
         </div>
 
-        <div className="handover__content">
+        <div className="handover__content" data-aos="fade-up">
           <span className="handover__badge">{t("handOver.step")}</span>
 
           <h3 className="handover__title">
@@ -37,8 +37,13 @@ export default function HandOver() {
           <p className="section__text handover__text">{t("handOver.text")}</p>
 
           <ul className="handover__features">
-            {features.map((item) => (
-              <li key={item} className="handover__feature">
+            {features.map((item, i) => (
+              <li
+                key={item}
+                className="handover__feature"
+                data-aos="fade-up"
+                data-aos-delay={i * 100}
+              >
                 <span className="handover__check" aria-hidden="true">
                   <Check size={10} strokeWidth={3} />
                 </span>

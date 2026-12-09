@@ -5,7 +5,7 @@ import "./Faqs.css";
 
 const asArray = (value) => (Array.isArray(value) ? value : [value]);
 
-export default function Faqs({ helpHref = "#support" }) {
+export default function Faqs({ helpHref = "/support" }) {
   const { t } = useTranslation();
   const [openIndex, setOpenIndex] = useState(0);
 

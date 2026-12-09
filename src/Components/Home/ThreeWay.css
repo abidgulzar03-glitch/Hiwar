@@ -1,4 +1,5 @@
 .three-way {
+  width: 100%;
   padding-block: var(--section-gap, 96px);
   color: var(--color-ink, #10201b);
   background: var(--color-mist, #eef2f1);
@@ -7,168 +8,6 @@
 
 .three-way[lang="ar"],
 .three-way [lang="ar"] {
-  font-family: var(--font-arabic, sans-serif);
-}
-
-.three-way *,
-.three-way *::before,
-.three-way *::after {
-  box-sizing: border-box;
-}
-
-.three-way__layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 64px;
-}
-
-.three-way__title {
-  margin: 0 0 16px;
-  font-size: clamp(2rem, 3.6vw, 2.875rem);
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.three-way__subtitle {
-  max-width: 44ch;
-  margin: 0 0 32px;
-  font-size: 1.125rem;
-  font-weight: 300;
-  line-height: 1.5;
-  color: var(--color-text-muted, #5c6b66);
-}
-
-.three-way__modes {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.three-way__mode {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  width: 100%;
-  padding: 20px;
-  border: 1px solid var(--color-border, #dde4e2);
-  border-radius: 16px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-}
-
-.three-way__mode.is-active {
-  border-color: var(--color-ink, #10201b);
-  background: var(--color-white, #fff);
-  box-shadow: 0 10px 28px rgba(16, 32, 27, 0.1);
-}
-
-.three-way__icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-}
-
-.is-active > .three-way__icon {
-  color: var(--color-white, #fff);
-  background: var(--color-ink, #10201b);
-}
-
-.three-way__mode-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.three-way__mode-text strong {
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.three-way__mode-text > span {
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--color-text-muted, #5c6b66);
-}
-
-.three-way__mode-text > .three-way__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-block-start: 12px;
-}
-
-.three-way__tags small {
-  padding: 5px 12px;
-  border: 1px solid var(--color-border, #dde4e2);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  color: var(--color-ink, #10201b);
-}
-
-.three-way__preview {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding-block: 8px;
-}
-
-.three-way__image {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: min(420px, 100%);
-  height: auto;
-  max-width: none;
-  object-fit: contain;
-  object-position: center top;
-}
-
-@media (max-width: 900px) {
-  .three-way__layout {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 620px;
-  }
-
-  .three-way__content {
-    text-align: center;
-  }
-
-  .three-way__subtitle {
-    margin-inline: auto;
-  }
-
-  .three-way__preview {
-    display: none;
-  }
-}
-
-@media (max-width: 520px) {
-  .three-way {
-    padding-block: 56px;
-  }
-
-  .three-way__mode {
-    gap: 10px;
-    padding: 14px;
-  }
-}
-
-.three-way {
-  width: 100%;
-  padding-block: var(--section-gap, 96px);
-  color: var(--color-ink, #10201b);
-  background: var(--color-mist, #eef2f1);
-  font-family: var(--font-latin, sans-serif);
-}
-
-.three-way[lang="ar"] {
   font-family: var(--font-arabic, sans-serif);
 }
 
@@ -304,6 +143,7 @@
   display: block;
   width: min(420px, 100%);
   height: auto;
+  max-width: none;
   object-fit: contain;
   object-position: center;
 }
@@ -318,6 +158,189 @@
 
 .three-way [data-aos] {
   will-change: transform, opacity;
+}
+
+@keyframes three-way-icon-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-60deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.2) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes three-way-ring {
+  0% {
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-ink, #10201b) 35%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes three-way-tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes three-way-active-glow {
+  0%,
+  100% {
+    box-shadow: 0 10px 28px rgba(16, 32, 27, 0.1);
+  }
+  50% {
+    box-shadow: 0 16px 38px rgba(16, 32, 27, 0.18);
+  }
+}
+
+@keyframes three-way-image-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes three-way-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes three-way-shadow {
+  0%,
+  100% {
+    filter: drop-shadow(0 20px 24px rgba(16, 32, 27, 0.18));
+  }
+  50% {
+    filter: drop-shadow(0 32px 34px rgba(16, 32, 27, 0.1));
+  }
+}
+
+@keyframes three-way-halo {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.three-way__mode.aos-animate .three-way__icon {
+  animation: three-way-icon-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s
+    both;
+}
+
+.three-way__mode.is-active.aos-animate .three-way__icon {
+  animation:
+    three-way-icon-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both,
+    three-way-ring 2.6s ease-out 1.4s infinite;
+}
+
+.three-way__mode.is-active.aos-animate {
+  animation: three-way-active-glow 4s ease-in-out 1.2s infinite;
+}
+
+.three-way__mode.aos-animate .three-way__tags small {
+  animation: three-way-tag-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.three-way__mode.aos-animate .three-way__tags small:nth-child(1) {
+  animation-delay: 0.45s;
+}
+.three-way__mode.aos-animate .three-way__tags small:nth-child(2) {
+  animation-delay: 0.55s;
+}
+.three-way__mode.aos-animate .three-way__tags small:nth-child(3) {
+  animation-delay: 0.65s;
+}
+.three-way__mode.aos-animate .three-way__tags small:nth-child(4) {
+  animation-delay: 0.75s;
+}
+.three-way__mode.aos-animate .three-way__tags small:nth-child(5) {
+  animation-delay: 0.85s;
+}
+
+.three-way__tags small {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.three-way__tags small:hover {
+  transform: translateY(-2px);
+  background: var(--color-ink, #10201b);
+  color: var(--color-white, #fff);
+}
+
+.three-way__icon {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.three-way__mode:hover .three-way__icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.three-way__mode:not(.is-active):hover .three-way__icon {
+  background: var(--tint-green, #e3f3ec);
+}
+
+.three-way__preview::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-green, #11a674) 28%, transparent),
+    transparent 75%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.three-way__preview.aos-animate::before {
+  animation: three-way-halo 5s ease-in-out 0.8s infinite;
+}
+
+.three-way__preview.aos-animate .three-way__image {
+  animation:
+    three-way-image-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both,
+    three-way-float 6s ease-in-out 1.5s infinite,
+    three-way-shadow 6s ease-in-out 1.5s infinite;
 }
 
 @media (max-width: 900px) {
@@ -351,13 +374,38 @@
   }
 }
 
+@media (hover: none) {
+  .three-way__mode:hover,
+  .three-way__mode:hover .three-way__icon,
+  .three-way__tags small:hover {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .three-way [data-aos] {
     opacity: 1 !important;
     transform: none !important;
   }
 
-  .three-way__mode {
-    transition: none;
+  .three-way__mode,
+  .three-way__icon,
+  .three-way__tags small,
+  .three-way__image,
+  .three-way__preview::before {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .three-way__mode.aos-animate,
+  .three-way__mode.aos-animate .three-way__icon,
+  .three-way__mode.aos-animate .three-way__tags small,
+  .three-way__preview.aos-animate .three-way__image,
+  .three-way__preview.aos-animate::before {
+    animation: none !important;
+  }
+
+  .three-way__preview::before {
+    opacity: 0.7;
   }
 }

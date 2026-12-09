@@ -8,7 +8,7 @@ import "../ui/ui.css";
 const COLUMN_HREFS = [
   ["/how-it-works", "/features", "/languages", "/pricing", "/download"],
   ["/about", "#careers", "#press", "/contact"],
-  ["/support", "#setup", "#compatibility", "#status"],
+  ["/help", "#setup", "#compatibility", "#status"],
   ["#privacy", "#terms", "#cookies"],
 ];
 

@@ -23,7 +23,7 @@ export default function StartsHere({
       <div className="container">
         <div
           className="starts-here__box"
-          data-aos="zoom-in"
+          data-aos="zoom-out"
           data-aos-duration="1100"
           data-aos-delay="100"
           data-aos-easing="ease-out-cubic"

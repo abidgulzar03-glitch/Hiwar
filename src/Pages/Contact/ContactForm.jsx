@@ -10,7 +10,7 @@ const REPLY_LANGS = [
 ];
 
 async function sendMessage(data) {
-  throw new Error(`No API connected yet: ${JSON.stringify(data)}`);
+  alert(JSON.stringify(data, null, 2));
 }
 
 export default function ContactForm() {

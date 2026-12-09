@@ -20,7 +20,7 @@ export default function ChooseWho() {
       dir={i18n.dir()}
     >
       <div className="container choose__inner">
-        <div className="choose__content">
+        <div className="choose__content" data-aos="fade-up">
           <span className="choose__badge">{t("chooseWho.step")}</span>
 
           <h3 className="choose__title">
@@ -33,8 +33,13 @@ export default function ChooseWho() {
           <p className="section__text choose__text">{t("chooseWho.text")}</p>
 
           <ul className="choose__features">
-            {features.map((item) => (
-              <li key={item} className="choose__feature">
+            {features.map((item, i) => (
+              <li
+                key={item}
+                className="choose__feature"
+                data-aos="fade-up"
+                data-aos-delay={i * 100}
+              >
                 <span className="choose__check" aria-hidden="true">
                   <Check size={10} strokeWidth={3} />
                 </span>
@@ -44,7 +49,11 @@ export default function ChooseWho() {
           </ul>
         </div>
 
-        <div className="choose__media">
+        <div
+          className="choose__media"
+          data-aos="fade-left"
+          data-aos-delay="200"
+        >
           <img src={imageSrc} alt={t("chooseWho.imageAlt")} loading="lazy" />
         </div>
       </div>

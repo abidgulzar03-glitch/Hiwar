@@ -32,6 +32,15 @@
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-md);
   text-align: start;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.starts-here .starts-here__store:hover {
+  transform: translateY(-2px);
 }
 
 .starts-here__store-text {
@@ -70,6 +79,14 @@
   border-radius: var(--radius-lg);
   box-shadow: 0 16px 32px color-mix(in srgb, var(--color-ink) 10%, transparent);
   text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.starts-here__qr:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px color-mix(in srgb, var(--color-ink) 16%, transparent);
 }
 
 .starts-here__qr img {
@@ -84,6 +101,51 @@
   color: var(--color-text-muted);
 }
 
+.starts-here [data-aos] {
+  will-change: transform, opacity;
+}
+
+@keyframes starts-here-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes starts-here-qr-in {
+  from {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.starts-here__box.aos-animate .starts-here__copy > * {
+  animation: starts-here-fade-up 0.7s ease-out backwards;
+}
+
+.starts-here__box.aos-animate .starts-here__copy > :nth-child(1) {
+  animation-delay: 0.3s;
+}
+.starts-here__box.aos-animate .starts-here__copy > :nth-child(2) {
+  animation-delay: 0.45s;
+}
+.starts-here__box.aos-animate .starts-here__copy > :nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.starts-here__box.aos-animate .starts-here__qr {
+  animation: starts-here-qr-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s
+    backwards;
+}
+
 @media (max-width: 800px) {
   .starts-here__box {
     grid-template-columns: 1fr;
@@ -96,5 +158,30 @@
 
   .starts-here__qr-panel {
     justify-items: center;
+  }
+}
+
+@media (hover: none) {
+  .starts-here .starts-here__store:hover,
+  .starts-here__qr:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starts-here [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .starts-here .starts-here__store,
+  .starts-here__qr {
+    transition: none;
+  }
+
+  .starts-here__box.aos-animate .starts-here__copy > *,
+  .starts-here__box.aos-animate .starts-here__qr {
+    animation: none;
   }
 }

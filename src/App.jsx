@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Routes, Route, Outlet, useLocation } from "react-router-dom";
+import { Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -25,7 +25,7 @@ import Pricing from "./Pages/Pricing/Pricing";
 import Download from "./Pages/Download/Download";
 import About from "./Pages/About/About";
 import Contact from "./Pages/Contact/Contact";
-import Support from "./Pages/Support/Support";
+import Help from "./Pages/Support/Help";
 
 import "./global.css";
 
@@ -115,9 +115,10 @@ export default function App() {
         <Route path="/languages" element={<Languages />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/download" element={<Download />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/support" element={<Navigate to="/help" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/support" element={<Support />} />
       </Route>
     </Routes>
   );

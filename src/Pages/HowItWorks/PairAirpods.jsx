@@ -20,11 +20,11 @@ export default function PairAirpods() {
       dir={i18n.dir()}
     >
       <div className="container pair__inner">
-        <div className="pair__media">
+        <div className="pair__media" data-aos="fade-right">
           <img src={imageSrc} alt={t("pairAirpods.imageAlt")} loading="lazy" />
         </div>
 
-        <div className="pair__content">
+        <div className="pair__content" data-aos="fade-up">
           <span className="pair__badge">{t("pairAirpods.step")}</span>
 
           <h3 className="pair__title">
@@ -37,8 +37,13 @@ export default function PairAirpods() {
           <p className="section__text pair__text">{t("pairAirpods.text")}</p>
 
           <ul className="pair__features">
-            {features.map((item) => (
-              <li key={item} className="pair__feature">
+            {features.map((item, i) => (
+              <li
+                key={item}
+                className="pair__feature"
+                data-aos="fade-up"
+                data-aos-delay={i * 100}
+              >
                 <span className="pair__check" aria-hidden="true">
                   <Check size={10} strokeWidth={3} />
                 </span>

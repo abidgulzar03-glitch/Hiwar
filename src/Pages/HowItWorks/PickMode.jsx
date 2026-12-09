@@ -19,14 +19,28 @@ export default function PickMode() {
       dir={i18n.dir()}
     >
       <div className="container">
-        <h2 className="pick__title">
-          <Trans i18nKey="pickMode.title" components={{ br: <br /> }} />
-        </h2>
-        <p className="section__text pick__subtitle">{t("pickMode.subtitle")}</p>
+        <div data-aos="fade-up">
+          <h2 className="pick__title">
+            <Trans i18nKey="pickMode.title" components={{ br: <br /> }} />
+          </h2>
+        </div>
+
+        <p
+          className="section__text pick__subtitle"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          {t("pickMode.subtitle")}
+        </p>
 
         <div className="pick__grid">
-          {modes.map(({ id, image }) => (
-            <article key={id} className="pick__card">
+          {modes.map(({ id, image }, i) => (
+            <article
+              key={id}
+              className="pick__card"
+              data-aos="fade-up"
+              data-aos-delay={150 + i * 150}
+            >
               <div className="pick__media">
                 <img src={image} alt="" loading="lazy" />
               </div>

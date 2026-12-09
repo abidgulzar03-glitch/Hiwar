@@ -22,6 +22,11 @@
   font-weight: 500;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
+  transition: opacity 0.25s ease;
+}
+
+.you-talk-more__compare:hover {
+  opacity: 0.65;
 }
 
 .you-talk-more__plans {
@@ -31,6 +36,8 @@
 }
 
 .plan {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -39,16 +46,31 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   cursor: pointer;
-  transition:
-    background 0.25s,
-    border-color 0.25s,
-    color 0.25s;
 }
 
-.plan--active {
+.plan::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
   background: var(--color-ink);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.plan:not([data-active="true"]):hover::before {
+  opacity: 0.05;
+}
+
+.plan[data-active="true"] {
   border-color: var(--color-ink);
   color: var(--color-white);
+}
+
+.plan[data-active="true"]::before {
+  opacity: 1;
 }
 
 .plan__head {
@@ -61,6 +83,7 @@
 .plan__head h3 {
   font-size: 1.0625rem;
   font-weight: 500;
+  transition: color 0.35s ease;
 }
 
 .plan__head .chip {
@@ -72,6 +95,7 @@
   font-size: 2.75rem;
   font-weight: 600;
   line-height: 1;
+  transition: color 0.35s ease;
 }
 
 .plan__price small {
@@ -79,9 +103,10 @@
   font-size: var(--fs-small);
   font-weight: 400;
   color: var(--color-text-muted);
+  transition: color 0.35s ease;
 }
 
-.plan--active .plan__price small {
+.plan[data-active="true"] .plan__price small {
   color: var(--color-on-night-muted);
 }
 
@@ -97,6 +122,7 @@
   align-items: center;
   gap: var(--space-3);
   font-size: var(--fs-small);
+  transition: color 0.35s ease;
 }
 
 .plan__check {
@@ -108,9 +134,12 @@
   border-radius: 50%;
   background: var(--tint-green);
   color: var(--color-green);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
 }
 
-.plan--active .plan__check {
+.plan[data-active="true"] .plan__check {
   background: var(--color-on-night-line);
   color: color-mix(in srgb, var(--color-green) 45%, var(--color-white));
 }
@@ -119,6 +148,25 @@
   width: 100%;
   margin-block-start: auto;
   padding-block: var(--space-4);
+  transition: transform 0.25s ease;
+}
+
+.plan__cta:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes you-talk-more-chip {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.plan__head .chip {
+  animation: you-talk-more-chip 3s ease-in-out infinite;
 }
 
 @media (max-width: 1000px) {
@@ -141,4 +189,31 @@
 .plan .btn--ghost:hover {
   background: var(--color-mist);
   opacity: 1;
+}
+
+@media (hover: none) {
+  .plan:not([data-active="true"]):hover::before {
+    opacity: 0;
+  }
+
+  .plan__cta:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan::before,
+  .plan__head h3,
+  .plan__price,
+  .plan__price small,
+  .plan__features li,
+  .plan__check,
+  .plan__cta,
+  .you-talk-more__compare {
+    transition: none;
+  }
+
+  .plan__head .chip {
+    animation: none;
+  }
 }

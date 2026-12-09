@@ -39,6 +39,9 @@
 
 .flow__item svg {
   display: block;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
 }
 
 .flow__item h3 {
@@ -46,6 +49,7 @@
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
+  transition: color 0.3s ease;
 }
 
 .flow__item p {
@@ -53,6 +57,15 @@
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--color-text-muted, #5c6b66);
+}
+
+.flow__item:hover svg {
+  color: var(--color-green, #11a674);
+  transform: translateY(-3px);
+}
+
+.flow__item:hover h3 {
+  color: var(--color-green, #11a674);
 }
 
 .flow [data-aos] {
@@ -80,9 +93,25 @@
   }
 }
 
+@media (hover: none) {
+  .flow__item:hover svg {
+    color: inherit;
+    transform: none;
+  }
+
+  .flow__item:hover h3 {
+    color: inherit;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flow [data-aos] {
     transform: none !important;
     transition: none !important;
+  }
+
+  .flow__item svg,
+  .flow__item h3 {
+    transition: none;
   }
 }

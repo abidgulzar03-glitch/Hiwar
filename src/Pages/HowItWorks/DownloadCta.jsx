@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { Smartphone } from "lucide-react";
 import "./DownloadCta.css";
 
-
 export default function DownloadCta({
   title,
   text,
@@ -26,16 +25,18 @@ export default function DownloadCta({
       dir={i18n.dir()}
     >
       <div className="container">
-        <div className="cta__card">
-          <div className="cta__content">
+        <div className="cta__card" data-aos="zoom-out" data-aos-duration="1000">
+          <div className="cta__content" data-aos="fade-up">
             <h2 className="cta__title">{title ?? t("downloadCta.title")}</h2>
+
             <p className="cta__text">{text ?? t("downloadCta.text")}</p>
           </div>
 
-          <div className="cta__buttons">
+          <div className="cta__buttons" data-aos="fade-up" data-aos-delay="200">
             {stores.map(({ key, href }) => (
               <a key={key} href={href} className="cta__btn">
                 <Smartphone size={18} aria-hidden="true" />
+
                 <span className="cta__btn-label">
                   <small>{t("downloadCta.downloadFor")}</small>
                   <strong>{t(`downloadCta.${key}`)}</strong>

@@ -11,6 +11,7 @@ import PickMode from "./PickMode";
 import WhatYouNeed from "./WhatYouNeed";
 import Tips from "./Tips";
 import DownloadCta from "./DownloadCta";
+
 export default function HowItWorks() {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(null);
@@ -27,7 +28,7 @@ export default function HowItWorks() {
         dir={i18n.dir()}
       >
         <div className="container hiw__inner">
-          <div className="hiw__intro">
+          <div className="hiw__intro" data-aos="fade-up">
             <h2 className="section__title hiw__title">
               {title.map((_, i) => (
                 <span key={i} className="hiw__line">
@@ -38,6 +39,7 @@ export default function HowItWorks() {
                 </span>
               ))}
             </h2>
+
             <p className="section__text hiw__subtitle">
               <Trans
                 i18nKey="howItWorks.subtitle"
@@ -49,8 +51,14 @@ export default function HowItWorks() {
           <ol className="hiw__steps">
             {steps.map((step, i) => {
               const isOpen = open === i;
+
               return (
-                <li key={step.title} className="hiw__step">
+                <li
+                  key={step.title}
+                  className="hiw__step"
+                  data-aos="fade-up"
+                  data-aos-delay={i * 80}
+                >
                   <button
                     type="button"
                     className="hiw__row"
@@ -66,6 +74,7 @@ export default function HowItWorks() {
                       aria-hidden="true"
                     />
                   </button>
+
                   <div
                     id={`hiw-panel-${i}`}
                     className="hiw__panel"
@@ -79,6 +88,7 @@ export default function HowItWorks() {
           </ol>
         </div>
       </section>
+
       <InstallHiwar />
       <PairAirpods />
       <ChooseWho />

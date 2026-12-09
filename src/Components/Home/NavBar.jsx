@@ -5,8 +5,6 @@ import LanguageSheet from "./LanguageSheet.jsx";
 import "./NavBar.css";
 import "../ui/ui.css";
 
-const PLAY_STORE_URL = "https://play.google.com";
-
 const LOGOS = {
   en: encodeURI("/Home/En/Enlogo.jpg"),
   ar: encodeURI("/Home/En/Enlogo.jpg"),
@@ -54,7 +52,7 @@ const hrefs = [
   "/features",
   "/languages",
   "/pricing",
-  "/support",
+  "/help",
   "/about",
   "/contact",
 ];
@@ -121,12 +119,12 @@ export default function NavBar({ lang = "en", onSwitchLanguage }) {
               <span>{t.switchLabel}</span>
             </button>
 
-            <a
-              href={PLAY_STORE_URL}
+            <Link
+              to="/download"
               className="navbar__btn navbar__btn--primary navbar__desktop"
             >
               {t.getApp}
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -190,12 +188,13 @@ export default function NavBar({ lang = "en", onSwitchLanguage }) {
               </button>
             </div>
 
-            <a
-              href={PLAY_STORE_URL}
+            <Link
+              to="/download"
               className="navbar__btn navbar__btn--primary navbar__full"
+              onClick={close}
             >
               {t.getApp}
-            </a>
+            </Link>
 
             <p className="navbar__note">{t.note}</p>
           </div>

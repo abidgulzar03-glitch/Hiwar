@@ -58,7 +58,8 @@ export default function YouTalkMore({
             return (
               <article
                 key={key}
-                className={`plan${active ? " plan--active" : ""}`}
+                className="plan"
+                data-active={active ? "true" : "false"}
                 onClick={() => setSelected(key)}
                 onFocus={() => setSelected(key)}
                 data-aos="fade-up"
