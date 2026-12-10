@@ -111,3 +111,21 @@
     grid-row: 1 / span 3;
   }
 }
+
+.role__arrow {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.role:hover .role__arrow {
+  transform: translateX(4px);
+}
+
+.role:hover .role__arrow:dir(rtl) {
+  transform: scaleX(-1) translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role__arrow {
+    transition: none;
+  }
+}

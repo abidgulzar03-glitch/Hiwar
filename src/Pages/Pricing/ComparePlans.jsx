@@ -66,12 +66,18 @@ export default function ComparePlans({ className = "" }) {
   return (
     <section className={`section compare ${className}`.trim()} id="compare">
       <div className="container">
-        <h2 className="section__title compare__title" id="compare-title">
+        <h2
+          className="section__title compare__title"
+          id="compare-title"
+          data-aos="fade-up"
+        >
           {t("comparePlans.title")}
         </h2>
 
         <div
           className="compare__scroll"
+          data-aos="fade-up"
+          data-aos-delay="100"
           role="region"
           aria-labelledby="compare-title"
           tabIndex={0}

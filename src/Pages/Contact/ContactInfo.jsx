@@ -28,8 +28,13 @@ export default function ContactInfo() {
 
   return (
     <ul className="contact-info">
-      {ITEMS.map(({ id, icon, href, label }) => (
-        <li className="contact-info__item" key={id}>
+      {ITEMS.map(({ id, icon, href, label }, i) => (
+        <li
+          className="contact-info__item"
+          data-aos="fade-up"
+          data-aos-delay={i * 80}
+          key={id}
+        >
           <span className="contact-info__icon">
             <Icon name={icon} size={20} />
           </span>

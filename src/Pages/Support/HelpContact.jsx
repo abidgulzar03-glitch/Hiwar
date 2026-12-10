@@ -19,12 +19,20 @@ export default function HelpContact() {
   return (
     <section className="help-contact" id="chat">
       <div className="container">
-        <h2 className="help-contact__title">{t("help.contact.title")}</h2>
-        <p className="help-contact__text">{t("help.contact.text")}</p>
+        <h2 className="help-contact__title" data-aos="fade-up">
+          {t("help.contact.title")}
+        </h2>
+        <p
+          className="help-contact__text"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          {t("help.contact.text")}
+        </p>
 
         <ul className="help-contact__grid">
           {CARDS.map(({ id, icon, href, label, external }) => (
-            <li key={id} className="card help-contact__card">
+            <li key={id} className="card help-contact__card" data-aos="fade-up">
               <Icon name={icon} size={20} />
               <h3>{t(`help.contact.${id}.title`)}</h3>
               <p>{t(`help.contact.${id}.text`)}</p>

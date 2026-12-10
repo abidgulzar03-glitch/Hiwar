@@ -42,9 +42,28 @@
   color: var(--color-text-muted);
 }
 
+/* AOS stagger: desktop, 4 columns */
+.small-things__item:nth-child(4n + 2)[data-aos] {
+  transition-delay: 80ms;
+}
+.small-things__item:nth-child(4n + 3)[data-aos] {
+  transition-delay: 160ms;
+}
+.small-things__item:nth-child(4n + 4)[data-aos] {
+  transition-delay: 240ms;
+}
+
 @media (max-width: 900px) {
   .small-things__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tablet, 2 columns: reset, then stagger the right-hand card */
+  .small-things__item:nth-child(n)[data-aos] {
+    transition-delay: 0ms;
+  }
+  .small-things__item:nth-child(even)[data-aos] {
+    transition-delay: 80ms;
   }
 }
 
@@ -56,5 +75,10 @@
 
   .small-things__title {
     margin-block-end: var(--space-6);
+  }
+
+  /* Mobile, 1 column: no stagger */
+  .small-things__item:nth-child(n)[data-aos] {
+    transition-delay: 0ms;
   }
 }

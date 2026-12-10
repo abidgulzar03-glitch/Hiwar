@@ -41,3 +41,44 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Motion: stagger follows the grid (4 -> 2 -> 1 columns) */
+.dl-needs__card:nth-child(4n + 2)[data-aos] {
+  transition-delay: 80ms;
+}
+.dl-needs__card:nth-child(4n + 3)[data-aos] {
+  transition-delay: 160ms;
+}
+.dl-needs__card:nth-child(4n + 4)[data-aos] {
+  transition-delay: 240ms;
+}
+
+@media (max-width: 900px) {
+  .dl-needs__card:nth-child(n)[data-aos] {
+    transition-delay: 0ms;
+  }
+  .dl-needs__card:nth-child(even)[data-aos] {
+    transition-delay: 80ms;
+  }
+}
+
+@media (max-width: 480px) {
+  .dl-needs__card:nth-child(n)[data-aos] {
+    transition-delay: 0ms;
+  }
+}
+
+
+.dl-needs__card svg {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dl-needs__card:hover svg {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-needs__card svg {
+    transition: none;
+  }
+}

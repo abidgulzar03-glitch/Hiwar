@@ -11,7 +11,7 @@ export default function DownloadNeeds() {
   return (
     <section className="section dl-needs">
       <div className="container">
-        <h2 className="section__title dl-section-title">
+        <h2 className="section__title dl-section-title" data-aos="fade-up">
           {t("download.needs.title")}
         </h2>
 
@@ -20,7 +20,11 @@ export default function DownloadNeeds() {
             const Icon = NEEDS_ICONS[i];
 
             return (
-              <li key={item.title} className="dl-needs__card">
+              <li
+                key={item.title}
+                className="dl-needs__card"
+                data-aos="fade-up"
+              >
                 <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>

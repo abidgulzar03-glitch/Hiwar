@@ -8,10 +8,17 @@ export default function OurMission() {
   return (
     <section className="our-mission">
       <div className="our-mission__inner">
-        <p className="our-mission__label">{t("about.mission.label")}</p>
+        <p className="our-mission__label" data-aos="fade-up">
+          {t("about.mission.label")}
+        </p>
         <h2 className="our-mission__title">
-          {lines.map((line) => (
-            <span className="our-mission__line" key={line}>
+          {lines.map((line, i) => (
+            <span
+              className="our-mission__line"
+              data-aos="fade-up"
+              data-aos-delay={100 + i * 120}
+              key={line}
+            >
               {line}
             </span>
           ))}

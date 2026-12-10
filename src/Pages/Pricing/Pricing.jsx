@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import { Button, Chip, Icon } from "../../Components/ui";
 import ComparePlans from "./ComparePlans";
 import DiscountBanner from "./DiscountBanner";
@@ -40,17 +42,43 @@ export default function Pricing({ className = "" }) {
   const { t } = useTranslation();
   const [billing, setBilling] = useState("yearly");
 
+  useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    AOS.init({
+      duration: 800,
+      easing: "ease-out-quart",
+      once: false,
+      mirror: true,
+      offset: 60,
+      throttleDelay: 60,
+      disable: reduceMotion,
+    });
+  }, []);
+
   return (
     <>
       <section className={`section pricing ${className}`.trim()} id="pricing">
         <div className="container">
           <header className="pricing__head">
-            <h1 className="section__title">{t("pricing.title")}</h1>
-            <p className="section__text">{t("pricing.lead")}</p>
+            <h1 className="section__title" data-aos="fade-up">
+              {t("pricing.title")}
+            </h1>
+            <p
+              className="section__text"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              {t("pricing.lead")}
+            </p>
 
             <div
               className="pricing__toggle"
               role="group"
+              data-aos="zoom-in"
+              data-aos-delay="200"
               aria-label={t("pricing.billingLabel")}
             >
               {BILLING.map((key) => (
@@ -95,6 +123,7 @@ export default function Pricing({ className = "" }) {
                 <article
                   key={plan.id}
                   className={`pricing__card${plan.featured ? " pricing__card--featured" : ""}`}
+                  data-aos="fade-up"
                 >
                   <div className="pricing__card-head">
                     <h3 className="pricing__name">{copy.name}</h3>
@@ -105,7 +134,14 @@ export default function Pricing({ className = "" }) {
                   <p className="pricing__desc">{copy.description}</p>
 
                   <p className="pricing__price" aria-live="polite">
-                    <strong dir="ltr">{money(price)}</strong>
+                    {/* key remounts on change so the CSS pop plays when you toggle billing */}
+                    <strong
+                      key={`${billing}-${price}`}
+                      className="pricing__amount"
+                      dir="ltr"
+                    >
+                      {money(price)}
+                    </strong>
                     {plan.id !== "free" && (
                       <span>
                         {plan.perUser
@@ -114,7 +150,9 @@ export default function Pricing({ className = "" }) {
                       </span>
                     )}
                   </p>
-                  <p className="pricing__note">{note}</p>
+                  <p className="pricing__note" key={billing}>
+                    {note}
+                  </p>
 
                   <Button
                     href={plan.href}

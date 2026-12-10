@@ -34,7 +34,12 @@ export default function ContactForm() {
   };
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form
+      className="contact-form"
+      data-aos="fade-up"
+      data-aos-delay="100"
+      onSubmit={handleSubmit}
+    >
       <div className="contact-form__grid">
         <div className="field">
           <label htmlFor="cf-name">{t(`${key}.name`)}</label>
@@ -133,7 +138,7 @@ export default function ContactForm() {
         {t(`${key}.send`)}
       </Button>
 
-      <p className="contact-form__status" role="status">
+      <p className="contact-form__status" role="status" key={status}>
         {(status === "sent" || status === "error") && t(`${key}.${status}`)}
       </p>
     </form>

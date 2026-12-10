@@ -274,3 +274,78 @@
     padding-inline: 6px;
   }
 }
+
+/* ---------- Simple, smooth, lively motion ---------- */
+[data-aos="fade-up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-aos="zoom-in"] {
+  transform: scale(0.94) translate3d(0, 16px, 0);
+}
+
+[data-aos] {
+  will-change: opacity, transform;
+}
+
+/* Card stagger follows the grid: 3 columns, then 1 */
+.pricing__card:nth-child(2)[data-aos] {
+  transition-delay: 100ms;
+}
+
+.pricing__card:nth-child(3)[data-aos] {
+  transition-delay: 200ms;
+}
+
+@media (max-width: 960px) {
+  .pricing__card:nth-child(n)[data-aos] {
+    transition-delay: 0ms;
+  }
+}
+
+/* Price / note change when toggling monthly <-> yearly */
+@keyframes pricing-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pricing__amount,
+.pricing__note {
+  animation: pricing-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Toggle + tick feedback (inner elements only, so AOS is never fought) */
+.pricing__toggle-btn:active {
+  transform: scale(0.96);
+}
+
+.pricing__tick {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pricing__features li:hover .pricing__tick {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .pricing__amount,
+  .pricing__note {
+    animation: none;
+  }
+
+  .pricing__tick {
+    transition: none;
+  }
+}

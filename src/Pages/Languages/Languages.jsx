@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import { Button, Chip, Icon } from "../../Components/ui";
 import { LANGUAGES, DIALECTS } from "./LanguagesData";
 import ArabicDialects from "./ArabicDialects";
@@ -11,6 +13,27 @@ export default function Languages() {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    AOS.init({
+      duration: 800,
+      easing: "ease-out-quart",
+      once: false,
+      mirror: true,
+      offset: 60,
+      throttleDelay: 60,
+      disable: reduceMotion,
+    });
+  }, []);
+
+  // Sections mount/unmount when the filter changes: re-scan for data-aos
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [filter]);
 
   const FILTER_COUNTS = {
     all: LANGUAGES.length,
@@ -54,15 +77,25 @@ export default function Languages() {
         <section className="lang-hero">
           <div className="container">
             <h1 className="lang-hero__title">
-              <span>{t("languagesPage.hero.line1")}</span>
-              <span>{t("languagesPage.hero.line2")}</span>
+              <span data-aos="fade-up">{t("languagesPage.hero.line1")}</span>
+              <span data-aos="fade-up" data-aos-delay="100">
+                {t("languagesPage.hero.line2")}
+              </span>
             </h1>
 
-            <p className="lang-hero__text">{t("languagesPage.hero.text")}</p>
+            <p
+              className="lang-hero__text"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              {t("languagesPage.hero.text")}
+            </p>
 
             <form
               className="lang-search"
               role="search"
+              data-aos="fade-up"
+              data-aos-delay="300"
               onSubmit={(e) => e.preventDefault()}
             >
               <Icon name="search" size={20} />
@@ -79,20 +112,27 @@ export default function Languages() {
             </form>
 
             <div className="lang-filters">
-              {Object.entries(FILTER_COUNTS).map(([key, count]) => (
-                <Chip
-                  as="button"
-                  type="button"
+              {Object.entries(FILTER_COUNTS).map(([key, count], i) => (
+                // Static wrapper carries AOS; the Chip's className changes on click
+                <span
                   key={key}
-                  variant={filter === key ? "dark" : undefined}
-                  aria-pressed={filter === key}
-                  onClick={() => {
-                    setFilter(key);
-                    setQuery("");
-                  }}
+                  className="lang-filters__item"
+                  data-aos="zoom-in"
+                  data-aos-delay={400 + i * 50}
                 >
-                  {t(`languagesPage.filters.${key}`)} {count}
-                </Chip>
+                  <Chip
+                    as="button"
+                    type="button"
+                    variant={filter === key ? "dark" : undefined}
+                    aria-pressed={filter === key}
+                    onClick={() => {
+                      setFilter(key);
+                      setQuery("");
+                    }}
+                  >
+                    {t(`languagesPage.filters.${key}`)} {count}
+                  </Chip>
+                </span>
               ))}
             </div>
           </div>
@@ -103,12 +143,7 @@ export default function Languages() {
 
       {showNewDialects && <ArabicDialects onlyNew />}
 
-      {showLanguages && (
-        <AllLanguages
-          key={`${filter}-${query}`}
-          languages={filteredLanguages}
-        />
-      )}
+      {showLanguages && <AllLanguages languages={filteredLanguages} />}
 
       <RequestLanguage />
     </>

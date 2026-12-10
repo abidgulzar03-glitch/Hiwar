@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import HelpHero from "./HelpHero";
 import HelpCategories from "./HelpCategories";
 import HelpSearchResults from "./HelpSearchResult";
@@ -76,6 +78,27 @@ export default function Help() {
       return terms.some((w) => hay.includes(w));
     });
   }, [q, articles]);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    AOS.init({
+      duration: 800,
+      easing: "ease-out-quart",
+      once: false,
+      mirror: true,
+      offset: 60,
+      throttleDelay: 60,
+      disable: reduceMotion,
+    });
+  }, []);
+
+  // Categories <-> search results swap in and out: re-scan for data-aos
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [Boolean(q)]);
 
   return (
     <div className="help">

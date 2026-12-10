@@ -4,7 +4,7 @@ import "./RequestLanguage.css";
 
 export default function RequestLanguage() {
   const { t } = useTranslation();
-  const [setStatus] = useState("idle");
+  const [, setStatus] = useState("idle");
   const key = "languagesPage.request";
 
   const handleSubmit = (e) => {
@@ -27,14 +27,31 @@ export default function RequestLanguage() {
   return (
     <section className="request-lang">
       <div className="container">
-        <div className="request-lang__box">
+        <div className="request-lang__box" data-aos="zoom-out">
           <div>
-            <h2 className="request-lang__title">{t(`${key}.title`)}</h2>
+            <h2
+              className="request-lang__title"
+              data-aos="fade-up"
+              data-aos-delay="150"
+            >
+              {t(`${key}.title`)}
+            </h2>
 
-            <p className="request-lang__text">{t(`${key}.text`)}</p>
+            <p
+              className="request-lang__text"
+              data-aos="fade-up"
+              data-aos-delay="250"
+            >
+              {t(`${key}.text`)}
+            </p>
           </div>
 
-          <form className="request-lang__form" onSubmit={handleSubmit}>
+          <form
+            className="request-lang__form"
+            data-aos="fade-up"
+            data-aos-delay="300"
+            onSubmit={handleSubmit}
+          >
             <input
               className="input"
               name="language"

@@ -392,3 +392,120 @@
 .help-contact__card h3 {
   margin-block-start: var(--space-4);
 }
+
+/* ---------- Simple, smooth, lively motion ---------- */
+[data-aos="fade-up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-aos="zoom-in"] {
+  transform: scale(0.94) translate3d(0, 16px, 0);
+}
+
+[data-aos] {
+  will-change: opacity, transform;
+}
+
+/* Card stagger follows the grid: 3 columns, then 1 */
+.help-cat:nth-child(3n + 2)[data-aos],
+.help-contact__card:nth-child(3n + 2)[data-aos] {
+  transition-delay: 100ms;
+}
+
+.help-cat:nth-child(3n + 3)[data-aos],
+.help-contact__card:nth-child(3n + 3)[data-aos] {
+  transition-delay: 200ms;
+}
+
+@media (max-width: 760px) {
+  .help-cat:nth-child(n)[data-aos],
+  .help-contact__card:nth-child(n)[data-aos] {
+    transition-delay: 0ms;
+  }
+}
+
+/* Hover feedback on inner elements (AOS owns transform on the cards) */
+.help-cat__icon,
+.help-contact__card > svg {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.help-cat:hover .help-cat__icon,
+.help-contact__card:hover > svg {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.help-list__arrow {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s;
+}
+
+.help-list__row:hover .help-list__arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+:dir(rtl) .help-list__row:hover .help-list__arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+
+.help-hero__popular .chip,
+.trouble__btn {
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.help-hero__popular .chip:hover,
+.trouble__btn:hover {
+  transform: translateY(-2px);
+}
+
+.help-hero__popular .chip:active,
+.trouble__btn:active,
+.help-search__btn:active {
+  transform: scale(0.96);
+}
+
+/* Search results + "thanks" message mount on state change (not scroll),
+   so they use a plain CSS entrance instead of AOS */
+@keyframes help-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.help-results__inner,
+.help-list--results li,
+.trouble__thanks {
+  animation: help-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .help-cat__icon,
+  .help-contact__card > svg,
+  .help-list__arrow,
+  .help-hero__popular .chip,
+  .trouble__btn {
+    transition: none;
+  }
+
+  .help-results__inner,
+  .help-list--results li,
+  .trouble__thanks {
+    animation: none;
+  }
+}

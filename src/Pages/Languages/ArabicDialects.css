@@ -124,3 +124,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Motion: hover effects sit on inner elements so they never fight AOS
+   (AOS owns transform/opacity/transition on the card itself) */
+.dialect__letter {
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s;
+}
+
+.dialect:hover .dialect__letter {
+  transform: scale(1.12) rotate(-6deg);
+  background: var(--color-magenta);
+  color: var(--color-white);
+}
+
+.dialect__tag {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dialect:hover .dialect__tag {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialect__letter,
+  .dialect__tag {
+    transition: none;
+  }
+}

@@ -1,5 +1,7 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import { Button } from "../../Components/ui";
 import "./Download.css";
 import DownloadNeeds from "./DownloadNeeds";
@@ -24,6 +26,22 @@ export default function Download({ onSendLink }) {
 
   const [phone, setPhone] = useState("");
   const [status, setStatus] = useState("idle");
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    AOS.init({
+      duration: 800,
+      easing: "ease-out-quart",
+      once: false,
+      mirror: true,
+      offset: 60,
+      throttleDelay: 60,
+      disable: reduceMotion,
+    });
+  }, []);
 
   const title = t("download.hero.title", {
     returnObjects: true,
@@ -72,14 +90,26 @@ export default function Download({ onSendLink }) {
         <div className="container dl-hero__inner">
           <div className="dl-hero__copy">
             <h1 className="dl-hero__title">
-              {title.map((line) => (
-                <span key={line}>{line}</span>
+              {title.map((line, i) => (
+                <span key={line} data-aos="fade-up" data-aos-delay={i * 100}>
+                  {line}
+                </span>
               ))}
             </h1>
 
-            <p className="dl-hero__lead">{t("download.hero.lead")}</p>
+            <p
+              className="dl-hero__lead"
+              data-aos="fade-up"
+              data-aos-delay="150"
+            >
+              {t("download.hero.lead")}
+            </p>
 
-            <div className="dl-hero__stores">
+            <div
+              className="dl-hero__stores"
+              data-aos="fade-up"
+              data-aos-delay="250"
+            >
               <Button
                 href={APP_STORE_URL}
                 icon="smartphone"
@@ -103,7 +133,13 @@ export default function Download({ onSendLink }) {
               </Button>
             </div>
 
-            <form className="dl-sms" onSubmit={onSubmit} noValidate>
+            <form
+              className="dl-sms"
+              data-aos="fade-up"
+              data-aos-delay="350"
+              onSubmit={onSubmit}
+              noValidate
+            >
               <p className="dl-sms__label">{t("download.hero.textLabel")}</p>
 
               <div className="dl-sms__row">
@@ -165,7 +201,7 @@ export default function Download({ onSendLink }) {
                 </Button>
               </div>
 
-              <p className="dl-sms__note" role="status">
+              <p className="dl-sms__note" role="status" key={status}>
                 {["sent", "invalid", "failed"].includes(status)
                   ? t(`download.hero.${status}`)
                   : t("download.hero.privacy")}
@@ -173,7 +209,11 @@ export default function Download({ onSendLink }) {
             </form>
           </div>
 
-          <div className="dl-hero__visual">
+          <div
+            className="dl-hero__visual"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
             <img
               className="dl-hero__phone"
               src={PHONE_IMAGES[lang]}

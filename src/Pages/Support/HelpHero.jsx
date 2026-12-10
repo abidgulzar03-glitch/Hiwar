@@ -21,9 +21,17 @@ export default function HelpHero({ query, onQuery }) {
   return (
     <section className="help-hero">
       <div className="container help-hero__inner">
-        <h1 className="help-hero__title">{t("help.hero.title")}</h1>
+        <h1 className="help-hero__title" data-aos="fade-up">
+          {t("help.hero.title")}
+        </h1>
 
-        <form className="help-search" role="search" onSubmit={submit}>
+        <form
+          className="help-search"
+          role="search"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          onSubmit={submit}
+        >
           <Icon name="search" size={18} />
           <input
             type="search"
@@ -37,11 +45,15 @@ export default function HelpHero({ query, onQuery }) {
           </button>
         </form>
 
-        <div className="help-hero__popular">
+        <div
+          className="help-hero__popular"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
           <span>{t("help.hero.popular")}</span>
           <ul>
-            {t("help.hero.chips", { returnObjects: true }).map((label) => (
-              <li key={label}>
+            {t("help.hero.chips", { returnObjects: true }).map((label, i) => (
+              <li key={label} data-aos="zoom-in" data-aos-delay={250 + i * 50}>
                 <Chip as="button" type="button" onClick={() => pick(label)}>
                   {label}
                 </Chip>

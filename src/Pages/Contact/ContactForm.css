@@ -248,3 +248,75 @@
     padding: 0.65rem 0.85rem;
   }
 }
+
+@keyframes cf-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes cf-status-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-form__pill {
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-form__pill:hover {
+  transform: translateY(-2px);
+}
+
+.contact-form__pill:active {
+  transform: scale(0.97);
+}
+
+.contact-form input[type="radio"]:checked + .contact-form__dot::after {
+  animation: cf-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.contact-form input[type="checkbox"]:checked + .contact-form__box {
+  animation: cf-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.contact-form .contact-form__send {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-form .contact-form__send:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.contact-form .contact-form__send:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.contact-form__status {
+  animation: cf-status-in 0.3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form__pill,
+  .contact-form .contact-form__send {
+    transition: none;
+  }
+
+  .contact-form input[type="radio"]:checked + .contact-form__dot::after,
+  .contact-form input[type="checkbox"]:checked + .contact-form__box,
+  .contact-form__status {
+    animation: none;
+  }
+}

@@ -10,13 +10,17 @@ export default function WhyEarbuds({ lang = "en" }) {
   return (
     <section className="why-earbuds" lang={lang} dir={isAr ? "rtl" : "ltr"}>
       <div className="container">
-        <h2 className="why-earbuds__title">
+        <h2 className="why-earbuds__title" data-aos="fade-up">
           {t.title[0]}
           <br />
           {t.title[1]}
         </h2>
 
-        <div className="why-earbuds__scroll">
+        <div
+          className="why-earbuds__scroll"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
           <table className="why-earbuds__table">
             <thead>
               <tr>

@@ -23,7 +23,7 @@ export default function HelpSearchResults({ query, results, onClear }) {
         </div>
 
         {results.length ? (
-          <ul className="help-list">
+          <ul className="help-list help-list--results">
             {results.map((a) => (
               <li key={`${a.href}:${a.title}`}>
                 <Link to={a.href} className="help-list__row">

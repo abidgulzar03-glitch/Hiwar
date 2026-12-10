@@ -3,20 +3,31 @@ import { Icon } from "../../Components/ui/index.js";
 import { DIALECTS } from "./LanguagesData.js";
 import "./ArabicDialects.css";
 
-export default function ArabicDialects() {
+export default function ArabicDialects({ onlyNew = false }) {
   const { t } = useTranslation();
   const key = "languagesPage.dialects";
+  const items = onlyNew ? DIALECTS.filter((d) => d.isNew) : DIALECTS;
 
   return (
     <section className="dialects">
       <div className="container">
         <div className="dialects__head">
           <div>
-            <h2>{t(`${key}.title`)}</h2>
-            <p className="dialects__text">{t(`${key}.text`)}</p>
+            <h2 data-aos="fade-up">{t(`${key}.title`)}</h2>
+            <p
+              className="dialects__text"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              {t(`${key}.text`)}
+            </p>
           </div>
 
-          <ul className="dialects__legend">
+          <ul
+            className="dialects__legend"
+            data-aos="fade-up"
+            data-aos-delay="150"
+          >
             <li>
               <Icon name="mic" size={16} />
               {t(`${key}.legendVoice`)}
@@ -29,8 +40,14 @@ export default function ArabicDialects() {
         </div>
 
         <ul className="dialects__grid">
-          {DIALECTS.map((d) => (
-            <li className="dialect" data-new={d.isNew || undefined} key={d.id}>
+          {items.map((d, i) => (
+            <li
+              className="dialect"
+              data-new={d.isNew || undefined}
+              data-aos="fade-up"
+              data-aos-delay={(i % 4) * 70}
+              key={d.id}
+            >
               <span className="dialect__letter" lang="ar" aria-hidden="true">
                 ع
               </span>

@@ -16,10 +16,16 @@ export default function BillingFaq() {
     >
       <div className="container billing-faq__inner">
         <header className="section__head section__head--stacked">
-          <h2 id={`${baseId}-title`} className="section__title">
+          <h2
+            id={`${baseId}-title`}
+            className="section__title"
+            data-aos="fade-up"
+          >
             {t("billingFaq.title")}
           </h2>
-          <p className="section__text">{t("billingFaq.subtitle")}</p>
+          <p className="section__text" data-aos="fade-up" data-aos-delay="100">
+            {t("billingFaq.subtitle")}
+          </p>
         </header>
 
         <ul className="billing-faq__list">
@@ -28,7 +34,13 @@ export default function BillingFaq() {
             const btnId = `${baseId}-q-${i}`;
             const panelId = `${baseId}-a-${i}`;
             return (
-              <li key={i} className="billing-faq__item" data-open={isOpen}>
+              <li
+                key={i}
+                className="billing-faq__item"
+                data-open={isOpen}
+                data-aos="fade-up"
+                data-aos-delay={Math.min(i * 70, 420)}
+              >
                 <h3 className="billing-faq__q">
                   <button
                     id={btnId}

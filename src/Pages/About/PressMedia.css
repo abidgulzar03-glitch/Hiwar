@@ -67,3 +67,31 @@
     padding: var(--space-5);
   }
 }
+
+.press-media__item {
+  display: flex;
+}
+
+.press-media__item > .press-card {
+  flex: 1;
+}
+
+@media (max-width: 760px) {
+  .press-media__item:nth-child(n)[data-aos] {
+    transition-delay: 0ms;
+  }
+}
+
+.press-card > svg {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.press-card:hover > svg {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-card > svg {
+    transition: none;
+  }
+}

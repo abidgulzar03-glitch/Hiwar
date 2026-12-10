@@ -8,9 +8,16 @@ export default function WhyWeStarted() {
   return (
     <section className="why-we-started">
       <div className="why-we-started__inner">
-        <h2 className="why-we-started__title">{t("about.why.title")}</h2>
-        {paragraphs.map((text) => (
-          <p className="why-we-started__text" key={text}>
+        <h2 className="why-we-started__title" data-aos="fade-up">
+          {t("about.why.title")}
+        </h2>
+        {paragraphs.map((text, i) => (
+          <p
+            className="why-we-started__text"
+            data-aos="fade-up"
+            data-aos-delay={Math.min(100 + i * 100, 400)}
+            key={text}
+          >
             {text}
           </p>
         ))}

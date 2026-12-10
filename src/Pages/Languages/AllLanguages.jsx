@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import AOS from "aos";
 import { Icon } from "../../Components/ui";
 import { INITIAL_ROWS } from "./LanguagesData";
 import "./AllLanguages.css";
@@ -17,6 +18,11 @@ export default function AllLanguages({ languages = EMPTY }) {
 
   const rows = showAll ? languages : languages.slice(0, INITIAL_ROWS);
 
+  // Rows are added/removed by search and "show all": re-scan for data-aos
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [rows.length]);
+
   const tick = (label) => (
     <span className="all-lang__tick" role="img" aria-label={label}>
       <Icon name="check" size={12} aria-hidden="true" />
@@ -26,7 +32,7 @@ export default function AllLanguages({ languages = EMPTY }) {
   return (
     <section className="all-lang">
       <div className="container">
-        <div className="all-lang__head">
+        <div className="all-lang__head" data-aos="fade-up">
           <h2>{t(`${KEY}.title`)}</h2>
 
           <p className="all-lang__count" aria-live="polite">
@@ -36,7 +42,11 @@ export default function AllLanguages({ languages = EMPTY }) {
 
         {total > 0 ? (
           <>
-            <div className="all-lang__scroll">
+            <div
+              className="all-lang__scroll"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
               <table className="all-lang__table">
                 <thead>
                   <tr>
@@ -49,11 +59,16 @@ export default function AllLanguages({ languages = EMPTY }) {
                 </thead>
 
                 <tbody>
-                  {rows.map((language) => {
+                  {rows.map((language, i) => {
                     const hasOffline = language.size != null;
 
                     return (
-                      <tr key={language.code}>
+                      // Opacity-only on rows: transforms on <tr> are unreliable
+                      <tr
+                        key={language.code}
+                        data-aos="fade"
+                        data-aos-delay={(i % 8) * 40}
+                      >
                         <th scope="row">
                           {t(`languagesPage.names.${language.code}`)}
                         </th>
@@ -86,6 +101,7 @@ export default function AllLanguages({ languages = EMPTY }) {
               <button
                 type="button"
                 className="btn btn--ghost all-lang__more"
+                data-aos="fade-up"
                 aria-expanded={showAll}
                 onClick={() => setExpandedFor(showAll ? null : languages)}
               >

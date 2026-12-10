@@ -9,11 +9,13 @@ export default function WhatWeBelieve() {
   return (
     <section className="what-we-believe">
       <div className="what-we-believe__inner">
-        <h2 className="what-we-believe__title">{t("about.believe.title")}</h2>
+        <h2 className="what-we-believe__title" data-aos="fade-up">
+          {t("about.believe.title")}
+        </h2>
 
         <ul className="what-we-believe__grid">
           {items.map((item, i) => (
-            <li key={item.text}>
+            <li key={item.text} data-aos="fade-up">
               <Card
                 className="belief"
                 data-tone={i % 2 === 0 ? "green" : "magenta"}

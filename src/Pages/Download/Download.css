@@ -274,3 +274,91 @@
   opacity: 0.6;
   cursor: progress;
 }
+
+/* ---------- Simple, smooth, lively motion ---------- */
+[data-aos="fade-up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-aos="zoom-in"] {
+  transform: scale(0.94) translate3d(0, 16px, 0);
+}
+
+[data-aos] {
+  will-change: opacity, transform;
+}
+
+/* Phone floats gently. AOS owns the visual container's transform,
+   so the float lives on the inner img and never conflicts. */
+@keyframes dl-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.dl-hero__phone {
+  animation: dl-float 6s ease-in-out infinite;
+}
+
+/* QR card: image reacts on hover */
+.dl-qr img {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dl-qr:hover img {
+  transform: scale(1.06);
+}
+
+/* Store + send buttons: small press feedback */
+.dl-store,
+.dl-sms__send {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dl-store:hover {
+  transform: translateY(-2px);
+}
+
+.dl-store:active,
+.dl-sms__send:active {
+  transform: scale(0.96);
+}
+
+/* Status message under the phone field fades in when it changes */
+@keyframes dl-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dl-sms__note {
+  animation: dl-note-in 0.3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .dl-hero__phone,
+  .dl-sms__note {
+    animation: none;
+  }
+
+  .dl-qr img,
+  .dl-store,
+  .dl-sms__send {
+    transition: none;
+  }
+}

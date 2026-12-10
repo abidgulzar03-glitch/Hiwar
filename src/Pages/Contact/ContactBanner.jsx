@@ -8,7 +8,7 @@ export default function ContactBanner() {
   return (
     <section className="contact-banner">
       <div className="container">
-        <div className="contact-banner__box">
+        <div className="contact-banner__box" data-aos="zoom-out">
           <span className="contact-banner__icon">
             <Icon name="building" size={24} />
           </span>

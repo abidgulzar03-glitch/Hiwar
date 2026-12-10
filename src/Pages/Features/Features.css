@@ -36,6 +36,11 @@
   gap: var(--space-2);
 }
 
+/* NEW: static wrapper that carries the AOS animation */
+.features__chip-wrap {
+  display: inline-flex;
+}
+
 .features__chip {
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
@@ -70,5 +75,87 @@
   .features__lead {
     font-size: 1.0625rem;
     line-height: 1.7;
+  }
+}
+
+/* ---------- Simple, smooth, lively motion (applies to every section) ---------- */
+
+/* Shorter travel distance + gentler zoom than AOS defaults */
+[data-aos="fade-up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-aos="zoom-in"] {
+  transform: scale(0.94) translate3d(0, 16px, 0);
+}
+
+[data-aos] {
+  will-change: opacity, transform;
+}
+
+/* Image panels: soft lift on hover (on the inner img, so it never fights AOS) */
+[class$="__panel"] img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[class$="__panel"]:hover img {
+  transform: scale(1.04) translateY(-4px);
+}
+
+/* Chips: tiny press/lift feedback */
+.features__chip {
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.features__chip:hover {
+  transform: translateY(-2px);
+}
+
+.features__chip:active {
+  transform: scale(0.96);
+}
+
+/* Check marks: small pop when you hover a list row */
+[class$="__list"] li [class$="__check"] {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[class$="__list"] li:hover [class$="__check"] {
+  transform: scale(1.18);
+}
+
+/* SmallThings cards: border + icon reaction (no transform on the li itself) */
+.small-things__item {
+  transition: border-color 0.3s;
+}
+
+.small-things__item svg {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.small-things__item:hover {
+  border-top-color: var(--color-green);
+}
+
+.small-things__item:hover svg {
+  transform: translateY(-3px) scale(1.12);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  [class$="__panel"] img,
+  .features__chip,
+  .small-things__item svg {
+    transition: none;
   }
 }

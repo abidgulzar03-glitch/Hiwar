@@ -6,7 +6,7 @@ export default function DiscountBanner({ className = "" }) {
   const { t } = useTranslation();
 
   return (
-    <aside className={`card discount ${className}`.trim()}>
+    <aside className={`card discount ${className}`.trim()} data-aos="fade-up">
       <span className="discount__icon" aria-hidden="true">
         <svg
           width="20"

@@ -18,13 +18,17 @@ export default function DownloadMinute() {
     <section className="section section--mist dl-minute">
       <div className="container dl-minute__inner">
         <div>
-          <h2 className="section__title dl-section-title">
+          <h2 className="section__title dl-section-title" data-aos="fade-up">
             {t("download.firstMinute.title")}
           </h2>
 
           <ol className="dl-steps">
             {steps.map((s, i) => (
-              <li key={s.title}>
+              <li
+                key={s.title}
+                data-aos="fade-up"
+                data-aos-delay={Math.min(100 + i * 80, 500)}
+              >
                 <span className="dl-steps__num" aria-hidden="true">
                   {i + 1}
                 </span>
@@ -38,7 +42,7 @@ export default function DownloadMinute() {
           </ol>
         </div>
 
-        <aside className="dl-news">
+        <aside className="dl-news" data-aos="fade-up" data-aos-delay="150">
           <header>
             <h3>{t("download.whatsNew.title")}</h3>
 

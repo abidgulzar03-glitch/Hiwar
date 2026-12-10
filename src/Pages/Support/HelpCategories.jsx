@@ -15,7 +15,7 @@ export default function HelpCategories() {
     <section className="help-categories" id="help-results">
       <ul className="container help-categories__grid">
         {CATEGORY_IDS.map((id) => (
-          <li key={id} className="card help-cat">
+          <li key={id} className="card help-cat" data-aos="fade-up">
             <span className="help-cat__icon">
               <Icon name={CATEGORY_ICONS[id]} size={18} />
             </span>
