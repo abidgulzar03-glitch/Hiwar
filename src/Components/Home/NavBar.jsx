@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Icon } from "../ui";
 import LanguageSheet from "./LanguageSheet.jsx";
-import "./NavBar.css";
 import "../ui/ui.css";
+import "./NavBar.css";
 
 const LOGOS = {
   en: encodeURI("/Home/En/Enlogo.jpg"),
@@ -61,8 +61,18 @@ export default function NavBar({ lang = "en", onSwitchLanguage }) {
   const [open, setOpen] = useState(false);
   const [langSheetOpen, setLangSheetOpen] = useState(false);
 
+  const { pathname } = useLocation();
+
   const t = text[lang];
   const close = () => setOpen(false);
+
+  const [prevPath, setPrevPath] = useState(pathname);
+
+  if (pathname !== prevPath) {
+    setPrevPath(pathname);
+    setOpen(false);
+    setLangSheetOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -93,6 +103,7 @@ export default function NavBar({ lang = "en", onSwitchLanguage }) {
     <>
       <header
         className={`navbar ${open ? "navbar--open" : ""}`}
+        lang={lang}
         dir={lang === "ar" ? "rtl" : "ltr"}
       >
         <div className="navbar__bar">
@@ -110,9 +121,9 @@ export default function NavBar({ lang = "en", onSwitchLanguage }) {
 
           <nav className="navbar__links">
             {t.links.slice(0, 5).map((label, i) => (
-              <Link key={hrefs[i]} to={hrefs[i]}>
+              <NavLink key={hrefs[i]} to={hrefs[i]}>
                 {label}
-              </Link>
+              </NavLink>
             ))}
           </nav>
 
@@ -154,7 +165,7 @@ export default function NavBar({ lang = "en", onSwitchLanguage }) {
           <div id="navbar-menu" className="navbar__menu" key={lang}>
             <nav>
               {t.links.map((label, i) => (
-                <Link
+                <NavLink
                   key={hrefs[i]}
                   to={hrefs[i]}
                   className="navbar__row"
@@ -163,7 +174,7 @@ export default function NavBar({ lang = "en", onSwitchLanguage }) {
                 >
                   <span>{label}</span>
                   <Icon name="chevron" size={18} className="navbar__chevron" />
-                </Link>
+                </NavLink>
               ))}
             </nav>
 
