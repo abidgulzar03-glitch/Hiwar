@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import AOS from "aos";
-import "aos/dist/aos.css";
 import HelpHero from "./HelpHero";
 import HelpCategories from "./HelpCategories";
 import HelpSearchResults from "./HelpSearchResult";
@@ -21,6 +20,7 @@ export default function Help() {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const q = query.trim();
+  const hasQuery = Boolean(q);
 
   const articles = useMemo(() => {
     const list = [];
@@ -80,31 +80,14 @@ export default function Help() {
   }, [q, articles]);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-quart",
-      once: false,
-      mirror: true,
-      offset: 60,
-      throttleDelay: 60,
-      disable: reduceMotion,
-    });
-  }, []);
-
-  // Categories <-> search results swap in and out: re-scan for data-aos
-  useEffect(() => {
     AOS.refreshHard();
-  }, [Boolean(q)]);
+  }, [hasQuery]);
 
   return (
     <div className="help">
       <HelpHero query={query} onQuery={setQuery} />
 
-      {q ? (
+      {hasQuery ? (
         <HelpSearchResults
           query={q}
           results={results}
@@ -114,7 +97,7 @@ export default function Help() {
         <HelpCategories />
       )}
 
-      <PopularArticles />
+      {!hasQuery && <PopularArticles />}
       <HelpContact />
     </div>
   );

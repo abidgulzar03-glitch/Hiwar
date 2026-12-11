@@ -30,7 +30,6 @@ export default function Languages() {
     });
   }, []);
 
-  // Sections mount/unmount when the filter changes: re-scan for data-aos
   useEffect(() => {
     AOS.refreshHard();
   }, [filter]);
@@ -113,7 +112,6 @@ export default function Languages() {
 
             <div className="lang-filters">
               {Object.entries(FILTER_COUNTS).map(([key, count], i) => (
-                // Static wrapper carries AOS; the Chip's className changes on click
                 <span
                   key={key}
                   className="lang-filters__item"

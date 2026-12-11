@@ -1,7 +1,5 @@
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { Button } from "../../Components/ui";
 import "./Download.css";
 import DownloadNeeds from "./DownloadNeeds";
@@ -26,22 +24,6 @@ export default function Download({ onSendLink }) {
 
   const [phone, setPhone] = useState("");
   const [status, setStatus] = useState("idle");
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-quart",
-      once: false,
-      mirror: true,
-      offset: 60,
-      throttleDelay: 60,
-      disable: reduceMotion,
-    });
-  }, []);
 
   const title = t("download.hero.title", {
     returnObjects: true,
@@ -79,7 +61,6 @@ export default function Download({ onSendLink }) {
       alert("Success! Your download link has been sent to your phone number.");
     } catch {
       setStatus("failed");
-
       alert("Something went wrong. Please try again.");
     }
   };
@@ -235,7 +216,6 @@ export default function Download({ onSendLink }) {
       </section>
 
       <DownloadNeeds />
-
       <DownloadMinute />
     </>
   );

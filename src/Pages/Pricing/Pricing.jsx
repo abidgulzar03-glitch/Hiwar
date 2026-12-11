@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { Button, Chip, Icon } from "../../Components/ui";
 import ComparePlans from "./ComparePlans";
 import DiscountBanner from "./DiscountBanner";
@@ -41,22 +39,6 @@ const money = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 export default function Pricing({ className = "" }) {
   const { t } = useTranslation();
   const [billing, setBilling] = useState("yearly");
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-quart",
-      once: false,
-      mirror: true,
-      offset: 60,
-      throttleDelay: 60,
-      disable: reduceMotion,
-    });
-  }, []);
 
   return (
     <>
@@ -134,7 +116,6 @@ export default function Pricing({ className = "" }) {
                   <p className="pricing__desc">{copy.description}</p>
 
                   <p className="pricing__price" aria-live="polite">
-                    {/* key remounts on change so the CSS pop plays when you toggle billing */}
                     <strong
                       key={`${billing}-${price}`}
                       className="pricing__amount"

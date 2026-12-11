@@ -1,5 +1,4 @@
 .cta {
-  /* change this value, or override it on a page, to set the card width */
   --cta-max-width: 1040px;
   padding-block: var(--space-7);
 }

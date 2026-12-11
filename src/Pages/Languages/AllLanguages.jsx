@@ -18,7 +18,6 @@ export default function AllLanguages({ languages = EMPTY }) {
 
   const rows = showAll ? languages : languages.slice(0, INITIAL_ROWS);
 
-  // Rows are added/removed by search and "show all": re-scan for data-aos
   useEffect(() => {
     AOS.refreshHard();
   }, [rows.length]);
@@ -63,7 +62,6 @@ export default function AllLanguages({ languages = EMPTY }) {
                     const hasOffline = language.size != null;
 
                     return (
-                      // Opacity-only on rows: transforms on <tr> are unreliable
                       <tr
                         key={language.code}
                         data-aos="fade"

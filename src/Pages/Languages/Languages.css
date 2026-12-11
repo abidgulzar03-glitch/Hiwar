@@ -55,6 +55,23 @@
 .lang-filters .chip {
   padding: var(--space-2) var(--space-4);
   cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lang-filters .chip:hover {
+  transform: translateY(-2px);
+}
+
+.lang-filters .chip:active {
+  transform: scale(0.96);
+}
+
+.lang-filters__item {
+  display: inline-flex;
 }
 
 .lang-empty {
@@ -78,11 +95,6 @@
   }
 }
 
-/* ---------- Simple, smooth, lively motion ---------- */
-.lang-filters__item {
-  display: inline-flex;
-}
-
 [data-aos="fade-up"] {
   transform: translate3d(0, 28px, 0);
 }
@@ -93,22 +105,6 @@
 
 [data-aos] {
   will-change: opacity, transform;
-}
-
-.lang-filters .chip {
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.lang-filters .chip:hover {
-  transform: translateY(-2px);
-}
-
-.lang-filters .chip:active {
-  transform: scale(0.96);
 }
 
 @media (prefers-reduced-motion: reduce) {

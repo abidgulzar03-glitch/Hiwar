@@ -1,7 +1,4 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import "./About.css";
 import OurMission from "./OurMission";
 import WhyWeStarted from "./WhyWeStarted";
@@ -14,22 +11,6 @@ const TONES = ["green", "magenta", "sun"];
 export default function About() {
   const { t } = useTranslation();
   const greetings = t("about.greetings", { returnObjects: true });
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-quart",
-      once: false,
-      mirror: true,
-      offset: 60,
-      throttleDelay: 60,
-      disable: reduceMotion,
-    });
-  }, []);
 
   return (
     <main className="about">
@@ -56,6 +37,7 @@ export default function About() {
             <h1 className="about-intro__title" data-aos="fade-up">
               {t("about.title")}
             </h1>
+
             <p
               className="about-intro__text"
               data-aos="fade-up"

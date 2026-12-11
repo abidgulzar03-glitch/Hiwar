@@ -36,7 +36,6 @@
   gap: var(--space-2);
 }
 
-/* NEW: static wrapper that carries the AOS animation */
 .features__chip-wrap {
   display: inline-flex;
 }
@@ -51,19 +50,25 @@
   font-weight: 500;
   line-height: 1.4;
   transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .features__chip:hover {
   border-color: var(--hw-line-2);
+  transform: translateY(-2px);
 }
 
 .features__chip[aria-selected="true"] {
   background: var(--color-ink);
   border-color: var(--color-ink);
   color: var(--color-white);
+}
+
+.features__chip:active {
+  transform: scale(0.96);
 }
 
 @media (max-width: 520px) {
@@ -78,9 +83,6 @@
   }
 }
 
-/* ---------- Simple, smooth, lively motion (applies to every section) ---------- */
-
-/* Shorter travel distance + gentler zoom than AOS defaults */
 [data-aos="fade-up"] {
   transform: translate3d(0, 28px, 0);
 }
@@ -93,7 +95,6 @@
   will-change: opacity, transform;
 }
 
-/* Image panels: soft lift on hover (on the inner img, so it never fights AOS) */
 [class$="__panel"] img {
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -102,24 +103,6 @@
   transform: scale(1.04) translateY(-4px);
 }
 
-/* Chips: tiny press/lift feedback */
-.features__chip {
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.features__chip:hover {
-  transform: translateY(-2px);
-}
-
-.features__chip:active {
-  transform: scale(0.96);
-}
-
-/* Check marks: small pop when you hover a list row */
 [class$="__list"] li [class$="__check"] {
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -128,7 +111,6 @@
   transform: scale(1.18);
 }
 
-/* SmallThings cards: border + icon reaction (no transform on the li itself) */
 .small-things__item {
   transition: border-color 0.3s;
 }
@@ -145,7 +127,6 @@
   transform: translateY(-3px) scale(1.12);
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   [data-aos] {
     transform: none !important;

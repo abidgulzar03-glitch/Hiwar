@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import AOS from "aos";
-import "aos/dist/aos.css";
 import Understands from "./Understand";
 import Translation from "./Translation";
 import KeepTalking from "./KeepTalking";
@@ -28,23 +27,6 @@ export default function Features() {
   const t = translate("features", { lng: lang, returnObjects: true });
 
   const [active, setActive] = useState(FILTERS[0]);
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-quart",
-      once: false,
-      mirror: true,
-      offset: 60,
-      delay: 0,
-      throttleDelay: 60,
-      disable: reduceMotion,
-    });
-  }, []);
 
   useEffect(() => {
     AOS.refresh();

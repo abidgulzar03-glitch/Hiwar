@@ -1,7 +1,4 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import ContactForm from "./ContactForm";
 import ContactInfo from "./ContactInfo";
 import ContactBanner from "./ContactBanner";
@@ -9,22 +6,6 @@ import "./Contact.css";
 
 export default function Contact() {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-quart",
-      once: false,
-      mirror: true,
-      offset: 60,
-      throttleDelay: 60,
-      disable: reduceMotion,
-    });
-  }, []);
 
   return (
     <main className="contact">

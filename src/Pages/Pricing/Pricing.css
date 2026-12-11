@@ -275,7 +275,6 @@
   }
 }
 
-/* ---------- Simple, smooth, lively motion ---------- */
 [data-aos="fade-up"] {
   transform: translate3d(0, 28px, 0);
 }
@@ -288,7 +287,6 @@
   will-change: opacity, transform;
 }
 
-/* Card stagger follows the grid: 3 columns, then 1 */
 .pricing__card:nth-child(2)[data-aos] {
   transition-delay: 100ms;
 }
@@ -303,7 +301,6 @@
   }
 }
 
-/* Price / note change when toggling monthly <-> yearly */
 @keyframes pricing-pop {
   from {
     opacity: 0;
@@ -320,7 +317,6 @@
   animation: pricing-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Toggle + tick feedback (inner elements only, so AOS is never fought) */
 .pricing__toggle-btn:active {
   transform: scale(0.96);
 }

@@ -127,10 +127,6 @@
   outline-offset: 3px;
 }
 
-/* ==============================
-   MOBILE NAVBAR
-============================== */
-
 @media (max-width: 900px) {
   .navbar__links,
   .navbar .navbar__desktop {
@@ -322,10 +318,6 @@
     animation: navbar-footer-reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
   }
 }
-
-/* ==============================
-   PREMIUM ANIMATIONS
-============================== */
 
 @keyframes navbar-slide-in {
   from {

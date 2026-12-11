@@ -40,11 +40,9 @@ function Layout() {
   return (
     <>
       <NavBar lang={lang} onSwitchLanguage={switchLanguage} />
-
       <main>
         <Outlet />
       </main>
-
       <Footer lang={lang} onSwitchLanguage={switchLanguage} />
     </>
   );
@@ -77,32 +75,31 @@ export default function App() {
   const lang = i18n.resolvedLanguage || "en";
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     AOS.init({
-      duration: 900,
-      once: false,
-      mirror: true,
-      offset: 80,
+      duration: 800,
       easing: "ease-out-cubic",
-      anchorPlacement: "top-bottom",
-      disable: false,
+      once: true,
+      mirror: false,
+      offset: 70,
+      delay: 0,
+      throttleDelay: 50,
+      disable: reduceMotion,
     });
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = i18n.dir(lang);
-
     localStorage.setItem("lang", lang);
-
     AOS.refreshHard();
   }, [lang, i18n]);
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-
+    window.scrollTo({ top: 0, behavior: "instant" });
     AOS.refreshHard();
   }, [location.pathname]);
 

@@ -2,7 +2,6 @@
   padding-block-end: 6rem;
 }
 
-/* Keeps space above the box when the table is hidden by a filter */
 div:not(:has(.all-lang)) + .request-lang {
   padding-block-start: 6rem;
 }
