@@ -26,6 +26,9 @@ import Download from "./Pages/Download/Download";
 import About from "./Pages/About/About";
 import Contact from "./Pages/Contact/Contact";
 import Help from "./Pages/Support/Help";
+import Privacy from "./Pages/Privacy/Privacy";
+import Terms from "./Pages/Terms/Terms";
+import Cookies from "./Pages/Cookies/Cookies";
 
 import "./global.css";
 
@@ -116,6 +119,9 @@ export default function App() {
         <Route path="/support" element={<Navigate to="/help" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/cookies" element={<Cookies />} />
       </Route>
     </Routes>
   );

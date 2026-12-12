@@ -1257,5 +1257,310 @@
         "text": "For detailed questions. We reply within one business day."
       }
     }
+  },
+  "legal": {
+    "updatedLabel": "Last updated",
+    "updated": "12 December 2026",
+    "toc": "On this page",
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy explains what Hiwar collects, why, and what choices you have. It covers the Hiwar app and this website. Hiwar is a live translation service that works through AirPods so each person hears the other in their own language.",
+      "sections": [
+        {
+          "id": "collect",
+          "heading": "Information we collect",
+          "body": [
+            "Information you give us: your email or phone number if you create an account or contact support, your language and dialect preferences, and any messages you send to our team.",
+            "Information collected automatically: device type, operating system, app version, crash logs and basic usage data that help us keep the app stable.",
+            "App permissions: the microphone (needed for live translation), Bluetooth (to connect to your AirPods) and, optionally, notifications. We use them only for the features they enable."
+          ]
+        },
+        {
+          "id": "audio",
+          "heading": "How we handle audio",
+          "body": [
+            "Live translation needs to process speech while you talk. By default, we use audio only to produce the translation in real time. We do not keep a permanent recording of your conversations.",
+            "Short technical buffers may exist during a session so the translation stays continuous. When the session ends, these buffers are cleared.",
+            "If you turn on optional features such as saving transcripts, that content is stored because you chose to keep it. You can delete it at any time."
+          ]
+        },
+        {
+          "id": "offline",
+          "heading": "Offline mode",
+          "body": [
+            "With offline language packs, translation runs on your phone. In offline mode, your audio and text stay on your device and are not sent to our servers.",
+            "Downloading or updating a pack needs an internet connection, and we download updates on Wi-Fi only."
+          ]
+        },
+        {
+          "id": "use",
+          "heading": "How we use it",
+          "body": [
+            "We use this information to deliver live translation between the two earbuds, remember your language settings, improve recognition of Lebanese and other Arabic dialects, keep the app secure and compatible, and answer support requests.",
+            "We do not use your conversations to train AI models unless you give us clear permission first."
+          ]
+        },
+        {
+          "id": "share",
+          "heading": "Who we share it with",
+          "body": [
+            "We do not sell your personal data.",
+            "We may use trusted service providers (such as hosting, crash reporting or analytics) only to run and improve Hiwar. They are bound by contracts that limit how they can use the data.",
+            "We may share information if the law requires it, or to protect the rights, safety and security of Hiwar, its users and the public."
+          ]
+        },
+        {
+          "id": "payments",
+          "heading": "Payments",
+          "body": [
+            "Subscriptions are handled by the App Store or Google Play. We do not receive or store your card or payment details.",
+            "The store may share limited purchase information with us, such as which plan you have and whether it is active, so we can unlock the right features."
+          ]
+        },
+        {
+          "id": "transfers",
+          "heading": "International transfers",
+          "body": [
+            "Hiwar is based in Lebanon, and our service providers may process data in other countries. Where we transfer data across borders, we take steps to protect it in line with this policy and applicable law."
+          ]
+        },
+        {
+          "id": "retention",
+          "heading": "How long we keep it",
+          "body": [
+            "Session audio used for live translation is not kept after the session ends, unless you save a transcript or use a similar feature on purpose.",
+            "We keep account and support data only for as long as needed for the purpose it was collected, or as the law requires. You can ask us to delete your account data."
+          ]
+        },
+        {
+          "id": "rights",
+          "heading": "Your choices",
+          "body": [
+            "Depending on where you live, you may have the right to access, correct or delete your personal data, and to object to or restrict certain types of processing.",
+            "You can manage your language preferences and optional transcript saving in the app. For account or data requests, write to privacy@hiwar.app."
+          ]
+        },
+        {
+          "id": "security",
+          "heading": "Security",
+          "body": [
+            "We protect data in transit with encryption and follow industry-standard practices for the systems that process it. No system is completely secure, but we work to reduce risk and respond quickly if something goes wrong."
+          ]
+        },
+        {
+          "id": "children",
+          "heading": "Children",
+          "body": [
+            "Hiwar is intended for users aged 13 and over (or the minimum age required in your country). We do not knowingly collect personal data from children. If you believe a child has given us data, contact us and we will delete it."
+          ]
+        },
+        {
+          "id": "cookies",
+          "heading": "Cookies and similar technologies",
+          "body": [
+            "This website may use cookies and similar technologies to make the site work, remember your language, and understand how the site is used. You can control cookies in your browser settings.",
+            "The Hiwar app does not use browser cookies."
+          ]
+        },
+        {
+          "id": "changes",
+          "heading": "Changes to this policy",
+          "body": [
+            "We may update this Privacy Policy from time to time. When we make significant changes, we will update the date at the top of this page and tell you in the app or by email where appropriate."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "Contact us",
+          "body": [
+            "For privacy questions or requests: privacy@hiwar.app",
+            "Hiwar, Beirut, Lebanon."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "These terms explain the rules for using the Hiwar app and this website. Please read them before you start. Hiwar is a live translation service that works through AirPods so each person hears the other in their own language.",
+      "sections": [
+        {
+          "id": "accept",
+          "heading": "Agreeing to these terms",
+          "body": [
+            "These terms are the agreement between you and Hiwar when you use the Hiwar app or this website. By installing or using either one, you agree to them.",
+            "If you do not agree, please do not use Hiwar. Our Privacy Policy explains how we handle your data and is part of this agreement."
+          ]
+        },
+        {
+          "id": "service",
+          "heading": "What Hiwar does",
+          "body": [
+            "Hiwar is a live translation service that works through earbuds such as AirPods, so each person in a conversation hears the other in their own language. It offers Conversation, Listen and Speaker modes, and offline language packs.",
+            "Features, languages, dialects and the time included in each plan can change as we improve the service. Some features need an internet connection."
+          ]
+        },
+        {
+          "id": "eligibility",
+          "heading": "Who can use Hiwar",
+          "body": [
+            "You must be at least 13 years old, or the minimum age required in your country, to use Hiwar.",
+            "You can try Hiwar without creating an account. If you do create one, keep your details accurate and your sign-in private. You are responsible for activity under your account."
+          ]
+        },
+        {
+          "id": "plans",
+          "heading": "Plans and payments",
+          "body": [
+            "Hiwar is free to start. The Free plan includes 30 minutes of conversation a month. Pro and Business plans add more time, languages and features, as shown on our Pricing page.",
+            "Paid plans are billed through the App Store or Google Play, in US dollars, and taxes may apply. Subscriptions renew automatically until you cancel. You can cancel in your store account and keep your plan until the end of the billing period. Pro includes a 7-day free trial when it is offered.",
+            "Refunds are handled by the App Store or Google Play under their policies. Business plans may be billed by invoice under the agreement we make with you."
+          ]
+        },
+        {
+          "id": "use",
+          "heading": "Using Hiwar responsibly",
+          "body": [
+            "Use Hiwar only for lawful purposes. Do not use it to harass, threaten or deceive anyone, and follow the laws on recording and privacy where you use it, including any requirement to tell people they are being translated.",
+            "Do not copy, reverse engineer, disrupt or overload the service, bypass its limits, or use it to build a competing product."
+          ]
+        },
+        {
+          "id": "accuracy",
+          "heading": "Translation accuracy",
+          "body": [
+            "Hiwar uses automated speech recognition and translation. Results can be wrong, especially with background noise, strong accents, names or slang, and we cannot promise they are accurate or complete.",
+            "Hiwar supports interpreters and does not replace them. Do not rely on it alone for medical, legal, emergency or other high-stakes situations. Use a qualified human interpreter where it matters."
+          ]
+        },
+        {
+          "id": "content",
+          "heading": "Your content and our rights",
+          "body": [
+            "You keep ownership of what you say and of any transcript you choose to save. You allow us to process it only as needed to provide the service, as described in the Privacy Policy. We do not use your conversations to train AI models without your permission.",
+            "Hiwar, including the app, website, design, name and logo, belongs to us and our licensors. While you follow these terms, we give you a personal, non-exclusive, non-transferable licence to use the app."
+          ]
+        },
+        {
+          "id": "thirdparty",
+          "heading": "Third-party services",
+          "body": [
+            "Hiwar works with services we do not control, including the App Store, Google Play, Bluetooth earbuds and your phone network. Their own terms apply to your use of them, and we are not responsible for them.",
+            "AirPods is a registered trademark of Apple Inc. Hiwar is not affiliated with Apple."
+          ]
+        },
+        {
+          "id": "termination",
+          "heading": "Suspension and ending",
+          "body": [
+            "You can stop using Hiwar at any time by deleting the app and cancelling any subscription in your store account. To have your account data deleted, contact us as described in the Privacy Policy.",
+            "We may suspend or end your access if you break these terms, misuse the service, or if the law requires it. Where we can, we will tell you first."
+          ]
+        },
+        {
+          "id": "liability",
+          "heading": "Disclaimers and liability",
+          "body": [
+            "Hiwar is provided as is and as available. We do not promise that it will always work without interruption or errors, or that translations will be accurate.",
+            "To the extent the law allows, Hiwar is not liable for indirect or consequential losses, or for loss caused by relying on a translation. Nothing in these terms limits any right you have under the law that cannot be excluded."
+          ]
+        },
+        {
+          "id": "changes",
+          "heading": "Changes to these terms",
+          "body": [
+            "We may update these terms from time to time. When changes are significant, we will update the date at the top of this page and tell you in the app or by email where appropriate.",
+            "If you keep using Hiwar after the changes take effect, you accept the updated terms."
+          ]
+        },
+        {
+          "id": "law",
+          "heading": "Governing law",
+          "body": [
+            "These terms are governed by the laws of Lebanon, and disputes will be handled by the courts of Beirut, unless the law of your country gives you the right to bring a claim elsewhere."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "Contact us",
+          "body": [
+            "Questions about these terms? Reach us through the Contact page on this website.",
+            "Hiwar, Beirut, Lebanon."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "intro": "This policy explains how the Hiwar website uses cookies and similar technologies, and how you can control them. The Hiwar app does not use browser cookies.",
+      "sections": [
+        {
+          "id": "what",
+          "heading": "What cookies are",
+          "body": [
+            "Cookies are small text files that a website saves in your browser. They help the site work, remember your choices and understand how it is used.",
+            "Similar technologies, such as local storage, do the same job. In this policy, “cookies” includes them."
+          ]
+        },
+        {
+          "id": "essential",
+          "heading": "Cookies that are essential",
+          "body": [
+            "These keep the website working, for example by keeping forms secure and loading pages correctly. The site cannot work properly without them, so you cannot switch them off here."
+          ]
+        },
+        {
+          "id": "preferences",
+          "heading": "Cookies that remember your choices",
+          "body": [
+            "These remember settings such as the language you chose, so you do not have to set them again on your next visit."
+          ]
+        },
+        {
+          "id": "analytics",
+          "heading": "Cookies that help us improve",
+          "body": [
+            "With these, we see how people use the website, such as which pages are visited and where something does not work. We use the results to fix problems and improve Hiwar.",
+            "We use these only to understand how the site is used. We do not use them to listen to or record your conversations."
+          ]
+        },
+        {
+          "id": "app",
+          "heading": "The Hiwar app",
+          "body": [
+            "The Hiwar app does not use browser cookies. How the app handles your audio and data is explained in our Privacy Policy."
+          ]
+        },
+        {
+          "id": "control",
+          "heading": "How to control cookies",
+          "body": [
+            "You can block or delete cookies in your browser settings. Each browser does this a little differently, so check its help pages.",
+            "If you block cookies, some parts of the website, such as remembering your language, may not work as expected."
+          ]
+        },
+        {
+          "id": "thirdparty",
+          "heading": "Third-party cookies",
+          "body": [
+            "Some cookies are set by service providers that help us run the website, such as hosting or analytics. They may only use the data to provide their service to us, under contracts that limit how they can use it."
+          ]
+        },
+        {
+          "id": "changes",
+          "heading": "Changes to this policy",
+          "body": [
+            "We may update this Cookie Policy from time to time. When we make significant changes, we will update the date at the top of this page."
+          ]
+        },
+        {
+          "id": "contact",
+          "heading": "Contact us",
+          "body": [
+            "Questions about cookies? Reach us through the Contact page on this website.",
+            "Hiwar, Beirut, Lebanon."
+          ]
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,9 @@
+.privacy-hero .section__text {
+  max-width: 60ch;
+}
+
+.privacy-hero__date {
+  width: fit-content;
+  margin-block-start: var(--space-5);
+  color: var(--color-text-muted);
+}

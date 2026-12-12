@@ -1,0 +1,16 @@
+.terms {
+  color: var(--color-text);
+}
+
+.terms__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+@media (max-width: 760px) {
+  .terms__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
