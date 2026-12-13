@@ -3,7 +3,7 @@ import { Card, Chip } from "../../Components/ui";
 import "./TermsCard.css";
 
 const EMAIL = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
-const CONTACT_PATH = "/contact"; // change to your real route
+const CONTACT_PATH = "/contact";
 
 const renderText = (text) =>
   text.split(EMAIL).map((part, i) =>

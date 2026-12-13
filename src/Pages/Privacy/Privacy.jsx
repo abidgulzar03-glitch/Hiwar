@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import PrivacyHero from "./PrivacyHero.jsx";
 import PrivacyToc from "./PrivacyToc.jsx";
 import PrivacySection from "./PrivacySection.jsx";
@@ -32,20 +30,6 @@ export default function Privacy({ lang: langProp }) {
   const currentActiveId = sections.some((s) => s.id === activeId)
     ? activeId
     : sections[0]?.id || "";
-
-  useEffect(() => {
-    AOS.init({
-      duration: 700,
-      easing: "ease-out",
-      once: true,
-      disable: () =>
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    });
-  }, []);
-
-  useEffect(() => {
-    AOS.refresh();
-  }, [lang, sections]);
 
   useEffect(() => {
     const els = sections

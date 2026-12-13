@@ -1096,6 +1096,44 @@
       "tr": "Turkish"
     }
   },
+  "careersPage": {
+    "hero": {
+      "eyebrow": "Careers at Hiwar",
+      "title": [
+        "Help us build conversations",
+        "that cross languages."
+      ],
+      "lead": "A small team in Beirut and remote. We hire for curiosity about language, and we build for the way people actually speak.",
+      "cta": "See open roles"
+    },
+    "why": {
+      "title": "What we believe.",
+      "items": [
+        {
+          "title": "People first, technology second",
+          "text": "Hiwar should disappear into the conversation. If people look at the phone more than at each other, we have failed."
+        },
+        {
+          "title": "Every dialect counts",
+          "text": "We invest in the way people actually speak, starting with Arabic dialects that big platforms overlook."
+        },
+        {
+          "title": "Privacy is not a setting",
+          "text": "We collect as little as possible and explain everything we do in plain language."
+        },
+        {
+          "title": "Accessible to everyone",
+          "text": "Large text, clear audio and fair prices, with discounts for NGOs and schools."
+        }
+      ]
+    },
+    "roles": {
+      "title": "Open roles.",
+      "filter": "Filter by team",
+      "all": "All teams",
+      "apply": "Apply"
+    }
+  },
   "contact": {
     "hero": {
       "title": "Talk to a person.",

@@ -1,5 +1,13 @@
 .terms-card {
   height: 100%;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.terms-card:hover {
+  transform: translateY(-5px);
 }
 
 .terms-card--wide {
@@ -13,34 +21,68 @@
   line-height: var(--lh-h3);
   letter-spacing: var(--ls-h3);
   font-weight: 500;
+  transition: color 0.25s ease;
 }
 
 .terms-card__text {
   margin-block-start: var(--space-3);
   color: var(--color-text-muted);
+  transition: color 0.25s ease;
 }
 
 .terms-card--link {
   position: relative;
   cursor: pointer;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .terms-card--link:hover {
-  transform: translateY(-2px);
+  transform: translateY(-5px);
+}
+
+.terms-card--link:hover .terms-card__title {
+  color: var(--color-primary, #0e7a55);
 }
 
 .terms-card--link:focus-within {
   outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
+.terms-card__link--stretch {
+  text-decoration: none;
+}
 
 .terms-card__link--stretch::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
+}
+
+.terms-card a:not(.terms-card__link--stretch) {
+  color: var(--color-primary, #0e7a55);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.terms-card a:not(.terms-card__link--stretch):hover {
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terms-card,
+  .terms-card--link,
+  .terms-card__title,
+  .terms-card__text {
+    transition: none;
+  }
+
+  .terms-card:hover,
+  .terms-card--link:hover {
+    transform: none;
+  }
 }

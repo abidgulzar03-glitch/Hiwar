@@ -1,0 +1,131 @@
+.careers {
+  font-family: inherit;
+}
+
+.careers-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cedar-600, #2f6b4f);
+  margin: 0 0 16px;
+}
+[dir="rtl"] .careers-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.careers-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 32px;
+}
+
+/* Hero */
+.careers-hero {
+  padding-block: clamp(64px, 9vw, 112px);
+}
+.careers-hero__inner {
+  max-width: 880px;
+}
+.careers-hero__title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  margin: 0 0 20px;
+}
+.careers-hero__line {
+  display: block;
+}
+.careers-hero__lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 60ch;
+  margin: 0 0 32px;
+}
+
+/* Beliefs */
+.careers-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.careers-card {
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+}
+.careers-card h3 {
+  font-size: 1.25rem;
+  margin: 0 0 8px;
+}
+.careers-card p {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* Roles */
+.careers-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 24px;
+}
+.careers-chip {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.2));
+}
+.careers-chip.is-active {
+  background: var(--cedar-600, #2f6b4f);
+  border-color: var(--cedar-600, #2f6b4f);
+  color: #fff;
+}
+.careers-roles__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.careers-role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+}
+.careers-role:last-child {
+  border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+}
+.careers-role h3 {
+  font-size: 1.125rem;
+  margin: 0 0 4px;
+}
+.careers-role p {
+  margin: 0;
+  font-size: 0.9375rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 640px) {
+  .careers-role {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers [data-aos] {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -29,6 +29,7 @@ import Help from "./Pages/Support/Help";
 import Privacy from "./Pages/Privacy/Privacy";
 import Terms from "./Pages/Terms/Terms";
 import Cookies from "./Pages/Cookies/Cookies";
+import Careers from "./Pages/Careers/Careers";
 
 import "./global.css";
 
@@ -122,6 +123,7 @@ export default function App() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/cookies" element={<Cookies />} />
+        <Route path="/careers" element={<Careers lang={lang} />} />
       </Route>
     </Routes>
   );
