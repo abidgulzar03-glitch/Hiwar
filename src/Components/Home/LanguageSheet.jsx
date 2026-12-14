@@ -23,6 +23,7 @@ export default function LanguageSheet({
 }) {
   const titleId = useId();
   const selectedRef = useRef(null);
+  const scrollPosition = useRef(0);
 
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
@@ -64,20 +65,43 @@ export default function LanguageSheet({
   useEffect(() => {
     if (!visible) return;
 
+    const body = document.body;
+    const html = document.documentElement;
+
+    scrollPosition.current = window.scrollY;
+
+    const previousStyles = {
+      bodyOverflow: body.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyWidth: body.style.width,
+      htmlOverflow: html.style.overflow,
+    };
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollPosition.current}px`;
+    body.style.width = "100%";
+    html.style.overflow = "hidden";
+
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         onClose();
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
+
+      body.style.overflow = previousStyles.bodyOverflow;
+      body.style.position = previousStyles.bodyPosition;
+      body.style.top = previousStyles.bodyTop;
+      body.style.width = previousStyles.bodyWidth;
+      html.style.overflow = previousStyles.htmlOverflow;
+
+      window.scrollTo(0, scrollPosition.current);
     };
   }, [visible, onClose]);
 

@@ -7,16 +7,20 @@
   justify-content: center;
   padding: var(--space-5);
   isolation: isolate;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
 }
 
 .lang-sheet__backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(16, 32, 27, 0.55);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(16, 32, 27, 0.28);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   animation: backdrop-in 0.3s ease both;
+  overscroll-behavior: none;
 }
 
 .lang-sheet__panel {
@@ -31,6 +35,8 @@
   transform-origin: center bottom;
   will-change: transform, opacity;
   animation: panel-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 .lang-sheet__handle {
