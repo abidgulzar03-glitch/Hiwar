@@ -6,25 +6,28 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-5);
+  isolation: isolate;
 }
 
 .lang-sheet__backdrop {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--color-ink) 45%, transparent);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  z-index: -1;
+  background: rgba(16, 32, 27, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   animation: backdrop-in 0.3s ease both;
 }
 
 .lang-sheet__panel {
   position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 380px;
   padding: 28px var(--space-5);
   background: var(--color-white);
   border-radius: var(--radius-sm);
-  box-shadow: 0 20px 50px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  box-shadow: 0 20px 50px rgba(16, 32, 27, 0.2);
   transform-origin: center bottom;
   will-change: transform, opacity;
   animation: panel-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -132,7 +135,7 @@
   border-radius: 50%;
   background: var(--color-green);
   color: var(--color-white);
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--color-green) 25%, transparent);
+  box-shadow: 0 3px 10px rgba(14, 122, 85, 0.25);
   animation: check-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -144,8 +147,6 @@
   color: var(--color-text-muted);
   animation: content-in 0.45s ease 0.25s both;
 }
-
-
 
 @keyframes backdrop-in {
   from {
@@ -204,7 +205,58 @@
   }
 }
 
+@keyframes handle-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
 
+@keyframes backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(25px) scale(0.97);
+  }
+}
+
+@keyframes mobile-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobile-sheet-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
 
 @media (max-width: 760px) {
   .lang-sheet {
@@ -229,44 +281,14 @@
     border-radius: var(--radius-pill);
     background: var(--color-border);
     animation: handle-in 0.5s ease 0.15s both;
-    transition: width 0.35s ease;
   }
 
   .lang-sheet__title {
     margin-block-end: var(--space-4);
   }
 
-  @keyframes mobile-sheet-in {
-    from {
-      opacity: 0;
-      transform: translateY(100%);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes mobile-sheet-out {
-    from {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateY(100%);
-    }
-  }
-}
-
-@keyframes handle-in {
-  from {
-    opacity: 0;
-    transform: scaleX(0.5);
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
+  .lang-sheet.is-closing .lang-sheet__panel {
+    animation: mobile-sheet-out 0.35s cubic-bezier(0.4, 0, 1, 1) both;
   }
 }
 
@@ -278,32 +300,6 @@
   animation: panel-out 0.35s ease-in both;
 }
 
-@keyframes backdrop-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes panel-out {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(25px) scale(0.97);
-  }
-}
-
-@media (max-width: 760px) {
-  .lang-sheet.is-closing .lang-sheet__panel {
-    animation: mobile-sheet-out 0.35s cubic-bezier(0.4, 0, 1, 1) both;
-  }
-}
-
 @media (hover: none) {
   .lang-sheet__option:hover {
     background: var(--color-white);
@@ -313,10 +309,6 @@
   .lang-sheet__option:hover::before {
     opacity: 0;
     transform: scaleX(0);
-  }
-
-  .lang-sheet__handle:hover {
-    width: 40px;
   }
 }
 

@@ -21,7 +21,6 @@ export default function Careers({ lang = "en" }) {
 
   return (
     <main className="careers" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
-      {/* 1. Hero */}
       <section className="careers-hero section section--mist">
         <div className="container careers-hero__inner">
           <p className="careers-eyebrow" data-aos="fade-up">
@@ -56,7 +55,6 @@ export default function Careers({ lang = "en" }) {
         </div>
       </section>
 
-      {/* 2. What we believe */}
       <section className="section">
         <div className="container">
           <h2 className="careers-title" data-aos="fade-up">
@@ -78,7 +76,6 @@ export default function Careers({ lang = "en" }) {
         </div>
       </section>
 
-      {/* 3. Open roles */}
       <section id="open-roles" className="section section--mist">
         <div className="container">
           <h2 className="careers-title" data-aos="fade-up">

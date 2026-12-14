@@ -21,7 +21,6 @@
   margin: 0 0 32px;
 }
 
-/* Hero */
 .careers-hero {
   padding-block: clamp(64px, 9vw, 112px);
 }
@@ -43,7 +42,7 @@
   margin: 0 0 32px;
 }
 
-/* Beliefs */
+
 .careers-grid {
   list-style: none;
   padding: 0;
@@ -68,7 +67,7 @@
   opacity: 0.8;
 }
 
-/* Roles */
+
 .careers-filters {
   display: flex;
   flex-wrap: wrap;
