@@ -1,0 +1,19 @@
+.press-hero__inner {
+  max-width: 760px;
+}
+
+.press-hero__chip {
+  margin-block-end: var(--space-4, 16px);
+}
+
+.press-hero h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.press-hero__lead {
+  margin: var(--space-5, 20px) 0 var(--space-6, 32px);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  opacity: 0.75;
+}

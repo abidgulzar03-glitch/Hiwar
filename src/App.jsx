@@ -30,6 +30,7 @@ import Privacy from "./Pages/Privacy/Privacy";
 import Terms from "./Pages/Terms/Terms";
 import Cookies from "./Pages/Cookies/Cookies";
 import Careers from "./Pages/Careers/Careers";
+import PressKit from "./Pages/PressKit/PressKit";
 
 import "./global.css";
 
@@ -37,16 +38,18 @@ function Layout() {
   const { i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || "en";
 
-  const switchLanguage = () => {
-    i18n.changeLanguage(lang === "en" ? "ar" : "en");
+  const switchLanguage = (next) => {
+    i18n.changeLanguage(next);
   };
 
   return (
     <>
       <NavBar lang={lang} onSwitchLanguage={switchLanguage} />
+
       <main>
         <Outlet />
       </main>
+
       <Footer lang={lang} onSwitchLanguage={switchLanguage} />
     </>
   );
@@ -76,6 +79,7 @@ function Home() {
 export default function App() {
   const { i18n } = useTranslation();
   const location = useLocation();
+
   const lang = i18n.resolvedLanguage || "en";
 
   useEffect(() => {
@@ -98,12 +102,19 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = i18n.dir(lang);
+
     localStorage.setItem("lang", lang);
+
     AOS.refreshHard();
   }, [lang, i18n]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "auto",
+    });
+
     AOS.refreshHard();
   }, [location.pathname]);
 
@@ -124,6 +135,7 @@ export default function App() {
         <Route path="/terms" element={<Terms />} />
         <Route path="/cookies" element={<Cookies />} />
         <Route path="/careers" element={<Careers lang={lang} />} />
+        <Route path="/press-kit" element={<PressKit lang={lang} />} />
       </Route>
     </Routes>
   );

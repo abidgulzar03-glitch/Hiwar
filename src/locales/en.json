@@ -1134,6 +1134,67 @@
       "apply": "Apply"
     }
   },
+  "pressPage": {
+    "hero": {
+      "eyebrow": "Press kit",
+      "title": "Hiwar press kit",
+      "subtitle": "Logos, app screenshots and key facts for journalists, creators and partners writing about Hiwar.",
+      "cta": "Download full kit (ZIP, 24 MB)"
+    },
+    "facts": {
+      "title": "Hiwar at a glance",
+      "items": [
+        {
+          "label": "Platforms",
+          "value": "iPhone and Android"
+        },
+        {
+          "label": "Languages",
+          "value": "45 languages, 12 Arabic dialects"
+        },
+        {
+          "label": "Works with",
+          "value": "AirPods and most Bluetooth earbuds"
+        },
+        {
+          "label": "Based in",
+          "value": "Beirut, Lebanon"
+        }
+      ]
+    },
+    "about": {
+      "title": "About Hiwar",
+      "shortLabel": "Short description",
+      "short": "Hiwar turns a pair of AirPods into a live interpreter. Keep one earbud, hand the other to the person you’re talking to, and you each hear the other in your own language.",
+      "longLabel": "Full description",
+      "long": "In Lebanon, a single greeting can hold three languages. That is where Hiwar started: with conversations that cross languages without slowing down. Hiwar translates while the speaker is still talking, supports 45 languages and 12 Arabic dialects, works offline with downloadable language packs, and never uses your conversations to train AI without your consent."
+    },
+    "assets": {
+      "title": "What’s in the kit",
+      "subtitle": "One ZIP with everything you need to write about Hiwar. Please do not change the logo or colors.",
+      "items": [
+        {
+          "title": "Logos",
+          "desc": "The Hiwar mark and wordmark."
+        },
+        {
+          "title": "App screenshots",
+          "desc": "Language selection, earbud connection, who-hears-what and live conversation screens."
+        },
+        {
+          "title": "Product photos",
+          "desc": "Photos of Hiwar in use with AirPods."
+        }
+      ],
+      "cta": "Download (ZIP, 24 MB)"
+    },
+    "contact": {
+      "title": "Media enquiries",
+      "text": "Interviews, product loans and story ideas. We reply within one business day, in Arabic or English.",
+      "email": "press@hiwar.app",
+      "cta": "Email the press team"
+    }
+  },
   "contact": {
     "hero": {
       "title": "Talk to a person.",

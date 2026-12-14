@@ -1,0 +1,16 @@
+.press h1,
+.press h2,
+.press h3 {
+  margin: 0;
+}
+
+.press-title {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  margin-block-end: var(--space-3, 12px);
+}
+
+.press-sub {
+  max-width: 60ch;
+  margin: 0 0 var(--space-6, 32px);
+  opacity: 0.75;
+}

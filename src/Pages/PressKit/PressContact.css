@@ -1,0 +1,28 @@
+.press-contact {
+  margin-block-end: var(--space-8, 48px);
+}
+
+.press-contact__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6, 32px);
+}
+
+.press-contact h2 {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  margin-block-end: var(--space-2, 8px);
+}
+
+.press-contact p {
+  margin: 0;
+  max-width: 52ch;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .press-contact__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

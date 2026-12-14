@@ -9,7 +9,7 @@ import "./Footer.css";
 const COLUMN_HREFS = [
   ["/how-it-works", "/features", "/languages", "/pricing", "/download"],
   ["/about", "/careers", "/press-kit", "/contact"],
-  ["/help", "/setup", "#compatibility", "/status"],
+  ["/help", "#setup", "#compatibility", "#status"],
   ["/privacy", "/terms", "/cookies"],
 ];
 

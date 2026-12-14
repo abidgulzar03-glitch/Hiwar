@@ -9,7 +9,7 @@ const ITEMS = [
   { key: "ai", icon: "shieldCheck" },
 ];
 
-export default function StayYours({ privacyHref = "#privacy" }) {
+export default function StayYours({ privacyHref = "/privacy" }) {
   const { t } = useTranslation();
 
   const raw = t("stayYours.title", { returnObjects: true });
