@@ -1,7 +1,7 @@
 .privacy {
   --privacy-offset: calc(
     var(--space-9) + var(--space-4)
-  ); /* 96px: sticky TOC + scroll-margin */
+  );
   color: var(--color-text);
 }
 

@@ -18,6 +18,8 @@ import Faqs from "./Components/Home/Faqs";
 import StartsHere from "./Components/Home/StartsHere";
 import Footer from "./Components/Home/Footer";
 
+
+
 import HowItWorks from "./Pages/HowItWorks/HowItWorks";
 import Features from "./Pages/Features/Features";
 import Languages from "./Pages/Languages/Languages";

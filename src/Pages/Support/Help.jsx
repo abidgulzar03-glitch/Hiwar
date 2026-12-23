@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import AOS from "aos";
 import HelpHero from "./HelpHero";
@@ -10,7 +11,7 @@ import { CATEGORY_IDS, articleHref, popularHref } from "./HelpData";
 import "./Help.css";
 
 const norm = (s) =>
-  s
+  String(s ?? "")
     .toLowerCase()
     .normalize("NFKD")
     .replace(/[\u064b-\u065f\u0670]/g, "")
@@ -18,7 +19,10 @@ const norm = (s) =>
 
 export default function Help() {
   const { t } = useTranslation();
+  const location = useLocation();
+
   const [query, setQuery] = useState("");
+
   const q = query.trim();
   const hasQuery = Boolean(q);
 
@@ -27,9 +31,12 @@ export default function Help() {
 
     CATEGORY_IDS.forEach((id) => {
       const catTitle = t(`help.categories.${id}.title`);
+
       const links = t(`help.categories.${id}.links`, {
         returnObjects: true,
       });
+
+      if (!Array.isArray(links)) return;
 
       links.forEach((title, i) => {
         list.push({
@@ -44,22 +51,25 @@ export default function Help() {
       returnObjects: true,
     });
 
-    popularItems.forEach((title, i) => {
-      const href = popularHref(i);
-      if (
-        !list.some(
-          (a) =>
-            norm(a.title) === norm(title) ||
-            (href !== "/help" && a.href === href),
-        )
-      ) {
-        list.push({
-          title,
-          category: t("help.popular.title"),
-          href,
-        });
-      }
-    });
+    if (Array.isArray(popularItems)) {
+      popularItems.forEach((title, i) => {
+        const href = popularHref(i);
+
+        if (
+          !list.some(
+            (a) =>
+              norm(a.title) === norm(title) ||
+              (href !== "/help" && a.href === href),
+          )
+        ) {
+          list.push({
+            title,
+            category: t("help.popular.title"),
+            href,
+          });
+        }
+      });
+    }
 
     return list;
   }, [t]);
@@ -69,19 +79,64 @@ export default function Help() {
 
     const terms = norm(q)
       .split(/\s+/)
-      .filter((w) => w.length > 2);
+      .filter((word) => word.length > 2);
 
     if (!terms.length) terms.push(norm(q));
 
-    return articles.filter((a) => {
-      const hay = norm(`${a.title} ${a.category}`);
-      return terms.some((w) => hay.includes(w));
+    return articles.filter((article) => {
+      const haystack = norm(`${article.title} ${article.category}`);
+
+      return terms.some((word) => haystack.includes(word));
     });
   }, [q, articles]);
 
   useEffect(() => {
     AOS.refreshHard();
   }, [hasQuery]);
+
+  useEffect(() => {
+    const scrollToTarget = () => {
+      const hash = location.hash;
+
+      if (!hash) {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "instant",
+        });
+
+        return;
+      }
+
+      const id = decodeURIComponent(hash.slice(1));
+      const element = document.getElementById(id);
+
+      if (!element) return;
+
+      const navbar = document.querySelector(".navbar");
+      const navbarHeight = navbar?.getBoundingClientRect().height ?? 0;
+
+      const top =
+        element.getBoundingClientRect().top +
+        window.scrollY -
+        navbarHeight -
+        20;
+
+      window.scrollTo({
+        top,
+        left: 0,
+        behavior: "smooth",
+      });
+    };
+
+    const timer = window.setTimeout(() => {
+      requestAnimationFrame(() => {
+        scrollToTarget();
+      });
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="help">
@@ -98,6 +153,7 @@ export default function Help() {
       )}
 
       {!hasQuery && <PopularArticles />}
+
       <HelpContact />
     </div>
   );

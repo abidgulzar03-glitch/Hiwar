@@ -8,7 +8,12 @@ export default function Troubleshoot() {
   const [answer, setAnswer] = useState(null);
 
   return (
-    <aside className="trouble" data-aos="fade-up" data-aos-delay="150">
+    <aside
+      className="trouble"
+      id="status"
+      data-aos="fade-up"
+      data-aos-delay="150"
+    >
       <span className="chip chip--magenta trouble__badge">
         {t("help.trouble.badge")}
       </span>

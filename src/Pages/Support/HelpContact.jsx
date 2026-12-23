@@ -1,53 +1,47 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../Components/ui";
-import { CONTACT } from "./HelpData";
+import { CATEGORY_IDS, CATEGORY_ICONS } from "./HelpData";
 
-const CARDS = [
-  { id: "chat", icon: "messageSquare", href: CONTACT.chat },
-  { id: "whatsapp", icon: "phone", href: CONTACT.whatsapp, external: true },
-  {
-    id: "email",
-    icon: "mail",
-    href: `mailto:${CONTACT.email}`,
-    label: CONTACT.email,
-  },
-];
+const ANCHORS = { start: "setup", earbuds: "compatibility" };
 
-export default function HelpContact() {
+export default function HelpCategories() {
   const { t } = useTranslation();
 
   return (
-    <section className="help-contact" id="chat">
-      <div className="container">
-        <h2 className="help-contact__title" data-aos="fade-up">
-          {t("help.contact.title")}
-        </h2>
-        <p
-          className="help-contact__text"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          {t("help.contact.text")}
-        </p>
+    <section className="help-categories" id="help-results">
+      <ul className="container help-categories__grid">
+        {CATEGORY_IDS.map((id) => (
+          <li
+            key={id}
+            id={ANCHORS[id]}
+            className="card help-cat"
+            data-aos="fade-up"
+          >
+            <span className="help-cat__icon">
+              <Icon name={CATEGORY_ICONS[id]} size={18} />
+            </span>
 
-        <ul className="help-contact__grid">
-          {CARDS.map(({ id, icon, href, label, external }) => (
-            <li key={id} className="card help-contact__card" data-aos="fade-up">
-              <Icon name={icon} size={20} />
-              <h3>{t(`help.contact.${id}.title`)}</h3>
-              <p>{t(`help.contact.${id}.text`)}</p>
-              <a
-                className="help-link"
-                href={href}
-                dir={label ? "ltr" : undefined}
-                {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-              >
-                {label || t(`help.contact.${id}.cta`)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+            <h2 className="help-cat__title">
+              <Link to="/help">{t(`help.categories.${id}.title`)}</Link>
+            </h2>
+
+            <p className="help-cat__count">
+              {t(`help.categories.${id}.count`)}
+            </p>
+
+            <ul className="help-cat__links">
+              {t(`help.categories.${id}.links`, {
+                returnObjects: true,
+              }).map((link) => (
+                <li key={link}>
+                  <Link to="/help">{link}</Link>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
