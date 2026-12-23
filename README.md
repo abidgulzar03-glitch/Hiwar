@@ -25,7 +25,6 @@ Hiwar helps people communicate across languages naturally using their AirPods, m
 
 ### 1. Clone the Repository
 
-
 ```bash
 https://github.com/abidgulzar03-glitch/Hiwar.git
 ```
@@ -48,11 +47,9 @@ npm install
 npm run dev
 ```
 
-
 Open in your browser:
 
 http://localhost:5173
-
 
 ## Tech Stack
 
@@ -71,14 +68,11 @@ http://localhost:5173
 - react-i18next – Translation integration for React
 - English & Arabic – Bilingual website support
 
-
 ### UI & Animations
 
 - Lucide React – Icons
 - AOS – Scroll animations
 - Google Fonts – Readex Pro and Markazi Text
-
-
 
 ## Internationalization
 
@@ -88,7 +82,6 @@ Hiwar supports two languages:
 - Arabic (RTL)
 
 The website uses i18next to manage translations and automatically adjusts the document language and direction.
-
 
 ## Browser Support
 
