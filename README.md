@@ -1,16 +1,98 @@
-# React + Vite
+# Hiwar Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive marketing website for **Hiwar (حوار)** — an app that turns AirPods into a live language interpreter.
 
-Currently, two official plugins are available:
+**Two ears. Two languages. One conversation.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Hiwar helps people communicate across languages naturally using their AirPods, making conversations easier, faster, and more accessible.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Modern and responsive UI design
+- English and Arabic language support
+- Full RTL (Right-to-Left) layout for Arabic
+- Language switching without page reload
+- Multiple pages with client-side navigation
+- Smooth animations and transitions
+- Reusable React components
+- Mobile, tablet, and desktop support
+- Features and product information sections
+- FAQ and Help Center
+- Privacy Policy, Terms & Conditions, and Cookies pages
+- Download page for app information
 
-## Expanding the ESLint configuration
+## How to Run
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1. Clone the Repository
+
+
+```bash
+https://github.com/abidgulzar03-glitch/Hiwar.git
+```
+
+### 2. Navigate to Project
+
+```bash
+cd Hiwar
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start Development Server
+
+```bash
+npm run dev
+```
+
+
+Open in your browser:
+
+http://localhost:5173
+
+
+## Tech Stack
+
+### Frontend
+
+- React.js – Component-based UI development
+- Vite – Fast development server and build tool
+- JavaScript (ES6+) – Application logic
+- HTML5 – Website structure
+- CSS3 – Styling and responsive layouts
+
+### Routing & Internationalization
+
+- React Router DOM – Client-side navigation
+- i18next – Multi-language support
+- react-i18next – Translation integration for React
+- English & Arabic – Bilingual website support
+
+
+### UI & Animations
+
+- Lucide React – Icons
+- AOS – Scroll animations
+- Google Fonts – Readex Pro and Markazi Text
+
+
+
+## Internationalization
+
+Hiwar supports two languages:
+
+- English (LTR)
+- Arabic (RTL)
+
+The website uses i18next to manage translations and automatically adjusts the document language and direction.
+
+
+## Browser Support
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Safari
