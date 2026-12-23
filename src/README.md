@@ -25,8 +25,9 @@ Hiwar helps people communicate across languages naturally using their AirPods, m
 
 ### 1. Clone the Repository
 
+
 ```bash
-git clone YOUR_REPOSITORY_URL
+https://github.com/abidgulzar03-glitch/Hiwar.git
 ```
 
 ### 2. Navigate to Project
